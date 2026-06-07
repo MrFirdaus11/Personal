@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio pribadi yang menampilkan proyek, keahlian, dan pengalaman di bidang frontend development.">
+  <meta name="keywords" content="portofolio, frontend developer, web developer, HTML, CSS, JavaScript">
+  <meta name="author" content="Reza Mehdikhanlou">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Reza Mehdikhanlou | Frontend Developer">
+  <meta property="og:description" content="Membuat antarmuka web yang intuitif dan berperforma tinggi untuk solusi digital.">
+  <meta property="og:image" content="assets/profile.png">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reza Mehdikhanlou | Frontend Developer">
+  <meta name="twitter:description" content="Membuat antarmuka web yang intuitif dan berperforma tinggi untuk solusi digital.">
+  <meta name="twitter:image" content="assets/profile.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>Reza Mehdikhanlou | Frontend Developer</title>
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="home">
+    <a href="#home" class="navbar__logo"><i class="ri-code-s-slash-line"></i> Reza.</a>
+
+    <div class="navbar__menu">
+      <a href="#home" class="navbar__link">Beranda</a>
+      <a href="#projects" class="navbar__link">Proyek</a>
+      <a href="#skills" class="navbar__link">Keahlian</a>
+      <a href="#about" class="navbar__link">Tentang</a>
+      <a href="#contact" class="navbar__link">Kontak</a>
+    </div>
+
+    <div class="navbar__actions">
+      <div class="navbar__location">
+        <h5 id="location">Mendeteksi...</h5>
+        <p id="clock">--:-- --</p>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <i class="ri-moon-line"></i>
+      </button>
+      <a href="#contact" class="btn">Dapatkan Penawaran</a>
+    </div>
+
+    <button id="hamburger" class="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero reveal">
+    <div class="hero__content">
+      <img src="assets/profile.png" alt="Profile Image" class="hero__image">
+      <h2>Halo! Saya Reza Mehdikhanlou</h2>
+    </div>
+
+    <div class="hero__intro">
+      <h3>Frontend Developer di New York, AS</h3>
+      <p>Membuat antarmuka web yang intuitif dan berperforma tinggi untuk solusi digital.</p>
+      <div class="hero__actions">
+        <a href="#contact" class="btn">Kerja Sama</a>
+        <a href="#projects" class="btn btn--secondary">Lihat Portofolio</a>
+      </div>
+    </div>
+
+    <div class="hero__socials">
+      <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-line"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
+      <a href="https://dribbble.com" target="_blank" rel="noopener" aria-label="Dribbble"><i class="ri-dribbble-line"></i></a>
+      <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills reveal" id="skills">
+    <div class="skills__desc">
+      <h3>Berpengalaman di Berbagai Proyek dan Teknologi</h3>
+      <p>Membawa kreativitas dan kemampuan teknis dalam membangun aplikasi web responsif dan meningkatkan pengalaman pengguna.</p>
+      <div class="skills__actions">
+        <a href="#contact" class="btn">Kerja Sama</a>
+        <a href="mailto:hello@reza.dev" class="btn btn--secondary">Kirim Email</a>
+      </div>
+    </div>
+
+    <div class="skills__stats">
+      <i class="ri-codepen-line"></i>
+      <div class="skill__info">
+        <h5>40+</h5>
+        <p>Proyek JavaScript</p>
+      </div>
+      <i class="ri-reactjs-line"></i>
+      <div class="skill__info">
+        <h5>12+</h5>
+        <p>Proyek Remote</p>
+      </div>
+      <div class="skill__info">
+        <h5>50+</h5>
+        <p>Proyek Codepen</p>
+      </div>
+      <i class="ri-rocket-line"></i>
+      <div class="skill__info">
+        <h5>20+</h5>
+        <p>Proyek React</p>
+      </div>
+      <i class="ri-remote-control-line"></i>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="showcase reveal" id="projects">
+    <div class="showcase__header">
+      <h3>Saya Dapat Membantu Anda Dengan:</h3>
+      <a href="#contact" class="btn">Lihat Karya Saya</a>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="portfolio">Portofolio</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+    </div>
+
+    <div class="showcase_categories">
+      <section class="category">
+        <div class="category__header">
+          <div class="category__title">
+            <i class="ri-macbook-line"></i>
+            <h4>Website Portofolio</h4>
+          </div>
+          <div class="category__desc">
+            <p>Mendesain dan mengembangkan website portofolio responsif yang menonjolkan keahlian dan proyek Anda, memastikan kehadiran online yang profesional.</p>
+            <a href="#"><i class="ri-share-circle-line"></i></a>
+          </div>
+        </div>
+
+        <div class="category__projects">
+          <div class="project-card" data-category="portfolio">
+            <img src="assets/item-1.png" alt="Portfolio 1" class="project-card__image">
+            <div class="project-card__info">
+              <h5>Portofolio-1</h5>
+              <p>Agustus 2023</p>
+            </div>
+            <p class="project-card__desc">Situs portofolio modern dan responsif yang dibangun dengan HTML, CSS, serta fokus pada tipografi bersih dan interaksi halus.</p>
+            <button class="btn">Lihat Demo</button>
+          </div>
+          <div class="project-card" data-category="portfolio">
+            <img src="assets/item-2.png" alt="Portfolio 2" class="project-card__image">
+            <div class="project-card__info">
+              <h5>Portofolio-2</h5>
+              <p>Agustus 2023</p>
+            </div>
+            <p class="project-card__desc">Desain minimalis dengan tema gelap, dilengkapi animasi scroll halus dan tata letak grid proyek interaktif.</p>
+            <button class="btn">Lihat Demo</button>
+          </div>
+          <div class="project-card" data-category="portfolio">
+            <img src="assets/item-3.jpg" alt="Portfolio 3" class="project-card__image">
+            <div class="project-card__info">
+              <h5>Portofolio-3</h5>
+              <p>Agustus 2023</p>
+            </div>
+            <p class="project-card__desc">Skema warna berani dengan tata letak asimetris, ilustrasi kustom, dan pendekatan personal branding yang unik.</p>
+            <button class="btn">Lihat Demo</button>
+          </div>
+          <div class="project-card" data-category="portfolio">
+            <img src="assets/item-4.png" alt="Portfolio 4" class="project-card__image">
+            <div class="project-card__info">
+              <h5>Portofolio-4</h5>
+              <p>Agustus 2023</p>
+            </div>
+            <p class="project-card__desc">Aplikasi satu halaman dengan grid masonry, dilengkapi filter real-time dan sistem desain yang sepenuhnya aksesibel.</p>
+            <button class="btn">Lihat Demo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="category">
+        <div class="category__header">
+          <div class="category__title">
+            <i class="ri-group-2-line"></i>
+            <h4>Website Development</h4>
+          </div>
+          <div class="category__desc">
+            <p>Pengembangan website responsif dari awal hingga akhir yang tampil sempurna di semua perangkat, dengan fokus pada performa dan estetika.</p>
+            <a href="#"><i class="ri-share-circle-line"></i></a>
+          </div>
+        </div>
+
+        <div class="category__projects">
+          <div class="project-card" data-category="web">
+            <img src="assets/item-5.png" alt="NFT Landing" class="project-card__image">
+            <div class="project-card__info">
+              <h5>NFT Landing</h5>
+              <p>Agustus 2023</p>
+            </div>
+            <p class="project-card__desc">Landing page untuk marketplace NFT dengan elemen 3D, skema warna gradien, dan performa loading yang dioptimalkan.</p>
+            <button class="btn">Lihat Demo</button>
+          </div>
+          <div class="project-card" data-category="web">
+            <img src="assets/item-6.png" alt="Music Platform" class="project-card__image">
+            <div class="project-card__info">
+              <h5>Music Platform</h5>
+              <p>Agustus 2023</p>
+            </div>
+            <p class="project-card__desc">UI streaming musik interaktif dengan kontrol audio kustom, manajemen playlist, dan grid album art yang responsif.</p>
+            <button class="btn">Lihat Demo</button>
+          </div>
+          <div class="project-card" data-category="web">
+            <img src="assets/item-7.png" alt="Crypto Market" class="project-card__image">
+            <div class="project-card__info">
+              <h5>Crypto Market</h5>
+              <p>Agustus 2023</p>
+            </div>
+            <p class="project-card__desc">Dashboard cryptocurrency real-time dengan grafik interaktif, notifikasi harga, dan tabel data yang responsif.</p>
+            <button class="btn">Lihat Demo</button>
+          </div>
+          <div class="project-card" data-category="web">
+            <img src="assets/item-8.png" alt="Jobs Platform" class="project-card__image">
+            <div class="project-card__info">
+              <h5>Jobs Platform</h5>
+              <p>Agustus 2023</p>
+            </div>
+            <p class="project-card__desc">Papan lowongan kerja dengan filtering canggih, fitur pencarian, dan antarmuka pelacakan lamaran yang bersih.</p>
+            <button class="btn">Lihat Demo</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- About / Career -->
+  <section class="career reveal" id="about">
+    <div class="career__jobs">
+      <h3>Pengalaman Kerja</h3>
+      <div class="job">
+        <i class="ri-pen-nib-line"></i>
+        <div class="job__info">
+          <h5>Frontend Developer di <span>TechCorp</span></h5>
+          <p>Februari 2020 - Sekarang</p>
+        </div>
+      </div>
+      <div class="job">
+        <i class="ri-reactjs-fill"></i>
+        <div class="job__info">
+          <h5>React Developer di <span>WebSolutions</span></h5>
+          <p>Februari 2018 – Februari 2020</p>
+        </div>
+      </div>
+      <div class="job">
+        <i class="ri-paint-brush-line"></i>
+        <div class="job__info">
+          <h5>UI/UX Developer di <span>StartupX</span></h5>
+          <p>Maret 2016 – Januari 2018</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="career__awards">
+      <h3>Penghargaan</h3>
+      <div class="award">
+        <div>
+          <i class="ri-medal-fill"></i>
+          <div class="award__info">
+            <h5>Frontend Dev of the Year di <span>Dev Awards</span></h5>
+            <p>November 2023</p>
+          </div>
+        </div>
+        <a href="#"><i class="ri-external-link-line"></i></a>
+      </div>
+      <div class="award">
+        <div>
+          <i class="ri-javascript-line"></i>
+          <div class="award__info">
+            <h5>Code Mastery Award di <span>CodeFest</span></h5>
+            <p>Januari 2023</p>
+          </div>
+        </div>
+        <a href="#"><i class="ri-external-link-line"></i></a>
+      </div>
+      <div class="award">
+        <div>
+          <i class="ri-award-fill"></i>
+          <div class="award__info">
+            <h5>Top Designer di <span>Design Awards</span></h5>
+            <p>Agustus 2022</p>
+          </div>
+        </div>
+        <a href="#"><i class="ri-external-link-line"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact reveal" id="contact">
+    <h5>Punya Proyek?</h5>
+    <h2>Mari Bekerja Sama!</h2>
+    <button id="contactBtn" class="btn">Kirim Pesan</button>
+    <p>Email: <span>hello@reza.dev</span></p>
+    <p>Phone: <span>+1 (555) 123-4567</span></p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer reveal">
+    <div class="footer__brand">
+      <a href="#home">Reza.</a>
+      <p>&copy; 2024 Reza Mehdikhanlou. Hak cipta dilindungi.</p>
+    </div>
+    <div class="footer__links">
+      <a href="#home">Beranda</a>
+      <a href="#projects">Proyek</a>
+      <a href="#skills">Keahlian</a>
+      <a href="#about">Tentang</a>
+      <a href="#contact">Kontak</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
