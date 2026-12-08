@@ -11,7 +11,7 @@ const shake = (t, amp, f = 38) => amp * Math.sin(t * f) * Math.sin(t * f * 0.37 
 // ------------------------------------------------------------------ KID
 export function actKid(P, t, k, view) {
   const { fd, sideK } = view; const rest = restFeet(P); let pose = idlePose(P, t, 1), mood = "scared", look = 0, sweat = 0, bl = blink(t, 0.4);
-  const handsMouth = { L: arm([-0.32, 0.02], [-0.06, -0.24]), R: arm([0.32, 0.02], [0.06, -0.24]) };
+  const handsMouth = { L: arm([-0.1, 0.14], [0.25, -0.27], true, 1.9), R: arm([0.1, 0.14], [-0.25, -0.29], true, 1.9) }; // hand offsets are from each shoulder: cross to the mouth
   const side = { L: arm([-0.14, 0.3], [-0.06, 0.5]), R: arm([0.14, 0.3], [0.06, 0.5]) };
   switch (k.mode) {
     case "sleepBed": { mood = "sleep"; pose.arms = side; bl = false; if (t > 3.6) { mood = t < 4.0 ? "sleep" : "worry"; } pose.sy = 1 + 0.01 * Math.sin(t * 1.7); break; }
@@ -58,7 +58,7 @@ export function actMom(P, t, k, view) {
     case "kneel": {
       look = -0.8; pose.lean = -0.1;
       if (t < 5.1) { const sh = Math.sin(t * 16) * (t < 4.4 ? 1 : 0); mood = "smile"; pose.arms = { L: arm([-0.34, 0.06], [-0.74 + 0.04 * sh, 0.02]), R: arm([0.12, 0.38], [0.06, 0.76]) }; }
-      else if (t < 6.4) { mood = "whisper"; pose.arms = { L: arm([-0.12, 0.38], [-0.06, 0.76]), R: arm([0.3, -0.02], [0.03, -0.48]) }; } // finger to lips
+      else if (t < 6.4) { mood = "whisper"; pose.arms = { L: arm([-0.12, 0.38], [-0.06, 0.76]), R: arm([0.14, 0.12], [-0.3, -0.45], true, 1.5) }; } // finger to lips
       else if (t < 11.0) { mood = "whisper"; pose.lean = -0.2; pose.tilt = -0.1; pose.arms = { L: arm([-0.3, 0.1], [-0.55, 0.12]), R: arm([0.12, 0.38], [0.06, 0.76]) }; }
       else { mood = "worry"; pose.lean = -0.16; pose.tilt = -0.06; pose.arms = { L: arm([-0.32, 0.2], [-0.62, 0.48]), R: arm([0.12, 0.38], [0.06, 0.76]) }; } // points down: under the bed
       break;
