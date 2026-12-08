@@ -147,7 +147,7 @@ export function buildCharacter(P, uid = "c") {
   upper.push(armFront.join(""));
   // ghost hand: someone else's pale hand gripping this character (arm enters from off-sprite)
   for (const gh of (pose.ghost ?? [])) {
-    let tx, ty; if (gh.target === "mouth") { tx = hx + (P.faceShift ?? 0) * W; ty = hy - H / 2 + (P.eyes.mouthY ?? 0.72) * H; } else { const e = elbowPts[gh.target] ?? [0, torsoTop]; tx = e[0]; ty = e[1]; }
+    let tx, ty; if (gh.target === "shoulder") { const sy0 = torsoTop + 0.2 * P.torsoH; tx = cx + (gh.side ?? 1) * widthAt(sy0) / 2 * 0.8; ty = sy0 - 0.02 * W; } else if (gh.target === "hair") { tx = hx; ty = hy - H * 0.42; } else if (gh.target === "mouth") { tx = hx + (P.faceShift ?? 0) * W; ty = hy - H / 2 + (P.eyes.mouthY ?? 0.72) * H; } else { const e = elbowPts[gh.target] ?? [0, torsoTop]; tx = e[0]; ty = e[1]; }
     tx += (gh.dx ?? 0) * W; ty += (gh.dy ?? 0) * W; const ax = tx + gh.from[0] * W, ay = ty + gh.from[1] * W, r = (gh.r ?? 0.1) * W, sq = gh.squeeze ?? 0;
     const ang = Math.atan2(ty - ay, tx - ax), nx = -Math.sin(ang), ny = Math.cos(ang), skin = gh.skin ?? "#c9c4bd";
     upper.push(`<path d="M${f(ax)},${f(ay)} Q${f((ax + tx) / 2 + nx * 0.08 * W)},${f((ay + ty) / 2 + ny * 0.08 * W)} ${f(tx)},${f(ty)}" fill="none" stroke="${INK}" stroke-width="${f(lwLimb * 0.95)}" stroke-linecap="round"/>`);
@@ -156,6 +156,13 @@ export function buildCharacter(P, uid = "c") {
     upper.push(`<ellipse cx="${f(tx)}" cy="${f(ty)}" rx="${f(r * 0.95)}" ry="${f(r * 0.8)}" transform="rotate(${f(ang * 180 / Math.PI)},${f(tx)},${f(ty)})" fill="${skin}" stroke="${INK}" stroke-width="${f(lwLimb * 0.45)}"/>` + fing);
   }
   if (P.frontProp) upper.push(P.frontProp(clothCtx));
+  // a photo held up in both hands (pose.photo = { k: 0..1 size, tilt })
+  if (pose.photo) { const hL = elbowPts.Lh, hR = elbowPts.Rh; const mx = (hL[0] + hR[0]) / 2, my = (hL[1] + hR[1]) / 2, pw = 0.62 * W * (pose.photo.k ?? 1), ph2 = pw * 1.28, x0 = mx - pw / 2, y0 = my - ph2 * 0.62;
+    const kid = (x, y, s) => `<circle cx="${f(x)}" cy="${f(y - 0.1 * pw * s)}" r="${f(0.075 * pw * s)}" fill="#c8946a" stroke="${INK}" stroke-width="${f(0.008 * pw)}"/><path d="M${f(x - 0.08 * pw * s)},${f(y - 0.14 * pw * s)} Q${f(x)},${f(y - 0.24 * pw * s)} ${f(x + 0.08 * pw * s)},${f(y - 0.14 * pw * s)}Z" fill="#1a1418"/><rect x="${f(x - 0.065 * pw * s)}" y="${f(y - 0.03 * pw * s)}" width="${f(0.13 * pw * s)}" height="${f(0.2 * pw * s)}" rx="${f(0.02 * pw)}" fill="#6f97cc" stroke="${INK}" stroke-width="${f(0.008 * pw)}"/>`;
+    upper.push(`<g transform="rotate(${f(pose.photo.tilt ?? 0)},${f(mx)},${f(my)})"><rect x="${f(x0)}" y="${f(y0)}" width="${f(pw)}" height="${f(ph2)}" fill="#efe4c8" stroke="${INK}" stroke-width="${f(lwLimb * 0.5)}"/><rect x="${f(x0 + 0.08 * pw)}" y="${f(y0 + 0.08 * pw)}" width="${f(0.84 * pw)}" height="${f(ph2 - 0.3 * pw)}" fill="#b9a27c"/>` +
+      `<circle cx="${f(mx - 0.12 * pw)}" cy="${f(y0 + 0.32 * ph2)}" r="${f(0.1 * pw)}" fill="#c8946a" stroke="${INK}" stroke-width="${f(0.008 * pw)}"/><path d="M${f(mx - 0.24 * pw)},${f(y0 + 0.6 * ph2)} L${f(mx - 0.22 * pw)},${f(y0 + 0.24 * ph2)} Q${f(mx - 0.12 * pw)},${f(y0 + 0.14 * ph2)} ${f(mx - 0.02 * pw)},${f(y0 + 0.24 * ph2)} L${f(mx)},${f(y0 + 0.6 * ph2)}Z" fill="#120d12" opacity="0.85"/><rect x="${f(mx - 0.2 * pw)}" y="${f(y0 + 0.41 * ph2)}" width="${f(0.16 * pw)}" height="${f(0.28 * ph2)}" fill="#7a2e48" stroke="${INK}" stroke-width="${f(0.008 * pw)}"/>` +
+      kid(mx + 0.18 * pw, y0 + 0.56 * ph2, 1.0) + `<path d="M${f(x0 + pw)},${f(y0)} l${f(-0.22 * pw)},0 l${f(0.22 * pw)},${f(0.22 * pw)}Z" fill="#111"/></g>`);
+    for (const h of [hL, hR]) upper.push(`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="${f(lwLimb * 1.5)}" fill="${INK}"/>`); }
 
   const shadowSvg = `<ellipse cx="${f(pose.shx ?? 0)}" cy="${f(0.02 * W)}" rx="${f((stance + 0.25 * W) * (pose.shs ?? 1))}" ry="${f(0.085 * W * (pose.shs ?? 1))}" fill="url(#${id("gs")})" opacity="${pose.sho ?? 1}"/>`;
   const rollDeg = (pose.roll ?? 0) * 180 / Math.PI;

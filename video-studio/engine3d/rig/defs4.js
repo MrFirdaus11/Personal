@@ -91,3 +91,11 @@ const mother = (skin, name, note, pale = false) => ({
 export const ibu = mother("#d6a27c", "Ibu", "tinggi, rambut panjang, daster");
 export const ibuPucat = mother("#c9c4bd", "Ibu (pucat)", "wajah pucat", true);
 export const CHARS = [anak, ibu, ibuPucat];
+
+// PART 3: the thing that wears his face.
+// ANAK_PUCAT: the boy, drained grey (the one still under the bed at the very end); dark rings under the eyes.
+const ghostRings = ({ W, H, hx, hy }) => `<path d="M${f(hx - 0.27 * W)},${f(hy + 0.12 * H)} q${f(0.09 * W)},${f(0.05 * W)} ${f(0.17 * W)},0 M${f(hx + 0.1 * W)},${f(hy + 0.12 * H)} q${f(0.09 * W)},${f(0.05 * W)} ${f(0.17 * W)},0" fill="none" stroke="#5d5a78" stroke-width="${f(0.022 * W)}" stroke-linecap="round" opacity="0.85"/>`;
+export const anakPucat = { ...anak, name: "Anak (pucat)", skin: "#c3c0bb", cloth: "#7f8ea6", faceExtra: (c) => anak.faceExtra(c) + ghostRings(c) };
+// SOSOK: the pale mother's long body (daster, long hair behind) wearing the boy's head and face (his plaster included).
+export const sosok = { ...ibuPucat, name: "Sosok", headW: anak.headW * 0.96, headH: anak.headH * 0.96, chinTaper: anak.chinTaper, chinDrop: anak.chinDrop, overlap: 0.14,
+  eyes: anak.eyes, hairBack: undefined, hairFront: anak.hairFront, faceExtra: (c) => anak.faceExtra(c) + ghostRings(c) };
