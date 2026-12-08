@@ -94,13 +94,14 @@ export function buildCharacter(P, uid = "c") {
   }
 
   // ---------- arms ----------
-  const handPts = {};
+  const handPts = {}, elbowPts = {};
   const armSvg = (s, A, key) => {
     const sy = torsoTop + 0.2 * P.torsoH, sxp = cx + s * widthAt(sy) / 2 * 0.92;
-    const e = [sxp + A.e[0] * W, sy + A.e[1] * W], h = [sxp + A.h[0] * W, sy + A.h[1] * W]; handPts[key] = Tpt(h);
+    const e = [sxp + A.e[0] * W, sy + A.e[1] * W], h = [sxp + A.h[0] * W, sy + A.h[1] * W]; handPts[key] = Tpt(h); elbowPts[key] = e; elbowPts[key + 'h'] = h;
     return `<path d="${spline([[sxp, sy], e, h], false)}" fill="none" stroke="${INK}" stroke-width="${f(lwLimb * 0.92)}" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<circle cx="${f(e[0])}" cy="${f(e[1])}" r="${f(lwLimb * 0.62)}" fill="${INK}"/>` +
-      `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="${f(lwLimb * (A.hr ?? 1.5))}" fill="${INK}"/>`;
+      `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="${f(lwLimb * (A.hr ?? 1.5))}" fill="${INK}"/>` +
+      (A.bracelet ? `<ellipse cx="${f(e[0] + (h[0] - e[0]) * 0.8)}" cy="${f(e[1] + (h[1] - e[1]) * 0.8)}" rx="${f(lwLimb * 2.2)}" ry="${f(lwLimb * 1.3)}" fill="none" stroke="#f0c850" stroke-width="${f(lwLimb * 0.8)}"/><circle cx="${f(e[0] + (h[0] - e[0]) * 0.8 + lwLimb * 2.0)}" cy="${f(e[1] + (h[1] - e[1]) * 0.8)}" r="${f(lwLimb * 0.7)}" fill="#ff7a8a" stroke="${INK}" stroke-width="${f(lwLimb * 0.15)}"/>` : "");
   };
   const arms = pose.arms ?? P.arms ?? { L: { e: [-0.12, 0.42], h: [-0.1, 0.8] }, R: { e: [0.12, 0.42], h: [0.1, 0.8] } };
   const armBack = [], armFront = [];
@@ -140,9 +141,20 @@ export function buildCharacter(P, uid = "c") {
   if (P.hairOver) hd.push(P.hairOver(hairCtx));
   if (P.glasses) hd.push(glassesSvg(P, { W, H, a, b, hx, hy }));
   if (P.sweat) hd.push(sweatSvg({ W, H, a, b, hx, hy }, P.sweat));
+  if (P.tear) { const ey = hy - H / 2 + (P.eyes.y ?? 0.53) * H, sp2 = (P.eyes.sp ?? 0.15) * W, fx2 = hx + (P.faceShift ?? 0) * W; for (const s2 of [-1, 1]) { const x = fx2 + s2 * sp2 + s2 * 0.03 * W, y0 = ey + 0.07 * W, L = 0.16 * W * P.tear; hd.push(`<path d="M${f(x)},${f(y0)} Q${f(x + s2 * 0.015 * W)},${f(y0 + L * 0.6)} ${f(x)},${f(y0 + L)}" fill="none" stroke="#8fd0ff" stroke-width="${f(0.022 * W)}" stroke-linecap="round" opacity="0.85"/><ellipse cx="${f(x)}" cy="${f(y0 + L + 0.02 * W)}" rx="${f(0.02 * W)}" ry="${f(0.028 * W)}" fill="#8fd0ff" stroke="${INK}" stroke-width="${f(0.008 * W)}"/>`); } }
   const hT = `translate(${f((pose.hox ?? 0) * W)},${f((pose.hoy ?? 0) * W)}) rotate(${f((pose.tilt ?? 0) * 180 / Math.PI)},${f(hx)},${f(hy + b * 0.85)})`;
   upper.push(`<g transform="${hT}">${hd.join("")}</g>`);
   upper.push(armFront.join(""));
+  // ghost hand: someone else's pale hand gripping this character (arm enters from off-sprite)
+  for (const gh of (pose.ghost ?? [])) {
+    let tx, ty; if (gh.target === "mouth") { tx = hx + (P.faceShift ?? 0) * W; ty = hy - H / 2 + (P.eyes.mouthY ?? 0.72) * H; } else { const e = elbowPts[gh.target] ?? [0, torsoTop]; tx = e[0]; ty = e[1]; }
+    tx += (gh.dx ?? 0) * W; ty += (gh.dy ?? 0) * W; const ax = tx + gh.from[0] * W, ay = ty + gh.from[1] * W, r = (gh.r ?? 0.1) * W, sq = gh.squeeze ?? 0;
+    const ang = Math.atan2(ty - ay, tx - ax), nx = -Math.sin(ang), ny = Math.cos(ang), skin = gh.skin ?? "#c9c4bd";
+    upper.push(`<path d="M${f(ax)},${f(ay)} Q${f((ax + tx) / 2 + nx * 0.08 * W)},${f((ay + ty) / 2 + ny * 0.08 * W)} ${f(tx)},${f(ty)}" fill="none" stroke="${INK}" stroke-width="${f(lwLimb * 0.95)}" stroke-linecap="round"/>`);
+    let fing = ""; for (let i = -1.5; i <= 1.5; i += 1) { const bx = tx + Math.cos(ang) * r * 0.55 + nx * i * r * 0.42, by = ty + Math.sin(ang) * r * 0.55 + ny * i * r * 0.42, L = r * (1.15 - 0.12 * Math.abs(i)) * (1 - 0.25 * sq), cx2 = bx + Math.cos(ang) * L, cy2 = by + Math.sin(ang) * L;
+      fing += `<path d="M${f(bx)},${f(by)} Q${f(bx + Math.cos(ang) * L * 0.7 + nx * i * 0.02 * W)},${f(by + Math.sin(ang) * L * 0.7 + ny * i * 0.02 * W)} ${f(cx2 - nx * sq * 0.03 * W)},${f(cy2 - ny * sq * 0.03 * W)}" fill="none" stroke="${INK}" stroke-width="${f(r * 0.42)}" stroke-linecap="round"/><path d="M${f(bx)},${f(by)} Q${f(bx + Math.cos(ang) * L * 0.7 + nx * i * 0.02 * W)},${f(by + Math.sin(ang) * L * 0.7 + ny * i * 0.02 * W)} ${f(cx2 - nx * sq * 0.03 * W)},${f(cy2 - ny * sq * 0.03 * W)}" fill="none" stroke="${skin}" stroke-width="${f(r * 0.26)}" stroke-linecap="round"/>`; }
+    upper.push(`<ellipse cx="${f(tx)}" cy="${f(ty)}" rx="${f(r * 0.95)}" ry="${f(r * 0.8)}" transform="rotate(${f(ang * 180 / Math.PI)},${f(tx)},${f(ty)})" fill="${skin}" stroke="${INK}" stroke-width="${f(lwLimb * 0.45)}"/>` + fing);
+  }
   if (P.frontProp) upper.push(P.frontProp(clothCtx));
 
   const shadowSvg = `<ellipse cx="${f(pose.shx ?? 0)}" cy="${f(0.02 * W)}" rx="${f((stance + 0.25 * W) * (pose.shs ?? 1))}" ry="${f(0.085 * W * (pose.shs ?? 1))}" fill="url(#${id("gs")})" opacity="${pose.sho ?? 1}"/>`;
@@ -174,7 +186,7 @@ function faceSvg(P, g) {
     else { // ring
       const rx = (M.ring ?? 1) * (E.rx ?? 0.072) * W, ry = rx * 1.08 * open; const lid = M.lid ?? (E.lid ?? 0);
       out.push(`<ellipse cx="${f(ex)}" cy="${f(eyeY)}" rx="${f(rx)}" ry="${f(ry)}" fill="#fff" stroke="${col}" stroke-width="${f(0.022 * W)}"/>`);
-      const pr = (M.pupil ?? 1) * (E.pr ?? 0.03) * W; const px = ex + (P.look ?? M.look ?? 0) * rx * 0.45, py = eyeY + (M.lookY ?? 0.15) * ry * 0.4;
+      const pr = (M.pupil ?? 1) * (E.pr ?? 0.03) * W; const px = ex + (P.look ?? M.look ?? 0) * rx * 0.45, py = eyeY + (P.lookY ?? M.lookY ?? 0.15) * ry * 0.4;
       out.push(`<circle cx="${f(px)}" cy="${f(py)}" r="${f(pr)}" fill="${col}"/>`);
       if (lid) out.push(`<path d="M${f(ex - rx - 2)},${f(eyeY - ry - 1)} L${f(ex + rx + 2)},${f(eyeY - ry - 1)} L${f(ex + rx + 2)},${f(eyeY - ry + 2 * ry * lid)} Q${f(ex)},${f(eyeY - ry + 2 * ry * lid + 0.02 * W)} ${f(ex - rx - 2)},${f(eyeY - ry + 2 * ry * lid)}Z" fill="${P.skin}" stroke="${col}" stroke-width="${f(0.018 * W)}" clip-path="url(#${g.id("hc")})"/>`);
     }
@@ -208,7 +220,7 @@ function faceSvg(P, g) {
   }
   else if (mo === "smallO") out.push(`<ellipse cx="${f(mx)}" cy="${f(my + 0.02 * W)}" rx="${f(0.026 * W)}" ry="${f(0.034 * W)}" fill="#3a1220" stroke="${INK}" stroke-width="${f(mt * 0.8)}"/>`);
   else if (mo === "creep") { // too-wide thin crescent grin with a tooth line
-    const gw = 0.56 * W, x0 = mx - gw / 2, y0 = my - 0.05 * W, d = `M${f(x0)},${f(y0 - 0.06 * W)} Q${f(mx)},${f(y0 + 0.26 * W)} ${f(x0 + gw)},${f(y0 - 0.06 * W)} Q${f(mx)},${f(y0 + 0.08 * W)} ${f(x0)},${f(y0 - 0.06 * W)}Z`;
+    const gw = (M.gw ?? 0.56) * W, x0 = mx - gw / 2, y0 = my - 0.05 * W, d = `M${f(x0)},${f(y0 - 0.06 * W)} Q${f(mx)},${f(y0 + 0.26 * W)} ${f(x0 + gw)},${f(y0 - 0.06 * W)} Q${f(mx)},${f(y0 + 0.08 * W)} ${f(x0)},${f(y0 - 0.06 * W)}Z`;
     out.push(`<path d="${d}" fill="#f4efe6" stroke="${INK}" stroke-width="${f(mt * 0.9)}" stroke-linejoin="round"/>`);
     let tl = ""; for (let i = 1; i < 9; i++) { const u = i / 9, x = x0 + gw * u, yt = y0 - 0.03 * W + (0.2 * W) * u * (1 - u) * 1.0, yb = y0 - 0.03 * W + (0.4 * W) * u * (1 - u) * 1.0; const yq = y0 - 0.06 * W, ytop = yq + 0.28 * W * u * (1 - u), ybot = yq + 0.64 * W * u * (1 - u); tl += `M${f(x)},${f(ytop)} L${f(x)},${f(ybot)} `; }
     out.push(`<path d="${tl}" stroke="${INK}" stroke-width="${f(mt * 0.4)}"/>`);
@@ -232,6 +244,8 @@ const MOODS = {
   whisper: { brow: { ang: 14, h: 0.008, dy: -0.025 }, eyeStyle: "ring", open: 0.82, lid: 0.22, mouth: "smallO" },
   pant:    { brow: { ang: 18, h: 0.008, dy: -0.04 }, eyeStyle: "ring", open: 1.0, pupil: 0.6, lookY: 0, mouth: "shockO" },
   creepy:  { brow: { ang: -6, h: 0.006, dy: 0.0 }, eyeStyle: "ring", ring: 1.2, open: 1.05, pupil: 0.3, lookY: 0, look: 0, mouth: "creep" },
+  creepyWide: { brow: { ang: -10, h: 0.006, dy: 0.01 }, eyeStyle: "ring", ring: 1.25, open: 1.12, pupil: 0.26, lookY: 0, look: 0, mouth: "creep", gw: 0.74 },
+  hold:    { brow: { ang: 22, h: 0.01, dy: -0.06 }, eyeStyle: "ring", ring: 1.25, open: 1.12, pupil: 0.4, lookY: 0, mouth: "flat" },
   smirk:   { brow: { ang: 0, h: 0.01, dy: -0.005, asym: -0.025 }, mouth: "smirk" },
 };
 

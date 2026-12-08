@@ -117,8 +117,8 @@ export function buildHorror(scene) {
     for (const [x, z] of legs) { scene.add(at(rcyl(0.05, 0.04, BED.clear, woodDk), x, BED.clear / 2, z)); scene.add(at(tor(0.05, 0.012, woodLt), x, BED.clear - 0.08, z, 0, Math.PI / 2)); }
     for (const z of [BED.z0 + 0.04, BED.z1 - 0.04]) scene.add(at(box(L, BED.rail - BED.clear, 0.07, wood, { r: 0.015 }), cx, (BED.clear + BED.rail) / 2, z));
     for (const x of [BED.x0 + 0.04, BED.x1 - 0.04]) scene.add(at(box(0.07, BED.rail - BED.clear, Wd, wood, { r: 0.015 }), x, (BED.clear + BED.rail) / 2, cz));
-    for (let i = 0; i < 9; i++) scene.add(at(box(0.08, 0.025, Wd - 0.1, woodLt, { out: false }), BED.x0 + 0.15 + i * (L - 0.3) / 8, BED.rail - 0.03, cz)); // slats seen from below
-    scene.add(at(box(L - 0.08, BED.top - BED.rail, Wd - 0.06, "#e9e4d6", { r: 0.06 }), cx, (BED.rail + BED.top) / 2, cz)); // mattress
+    H.slats = []; for (let i = 0; i < 9; i++) { const sl = at(box(0.08, 0.025, Wd - 0.1, woodLt, { out: false }), BED.x0 + 0.15 + i * (L - 0.3) / 8, BED.rail - 0.03, cz); scene.add(sl); H.slats.push(sl); } // slats seen from below
+    { const mt = at(box(L - 0.08, BED.top - BED.rail, Wd - 0.06, "#e9e4d6", { r: 0.06 }), cx, (BED.rail + BED.top) / 2, cz); scene.add(mt); H.mattress = mt; } // mattress
     // headboard with carved arch + footboard
     const hb = box(0.08, 1.55, Wd + 0.1, wood, { r: 0.02 }); scene.add(at(hb, BED.x0 - 0.02, 0.78, cz));
     scene.add(at(tor(0.38, 0.03, woodLt, { seg: 32 }), BED.x0 + 0.03, 1.2, cz, Math.PI / 2));
