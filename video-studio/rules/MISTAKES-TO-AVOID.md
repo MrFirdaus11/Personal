@@ -27,3 +27,7 @@
 - Catmull-Rom overshoot: a far neighbour key (whip / cut) bends the held shot next to it and slides the subject off frame. Clamp tangents when a neighbour is far (horrorCam.js seg()).
 - Audit the camera against small props too: the under-bed two-shot sat inside the desk chair legs.
 - Long single words (Indonesian "membangunkannya") overflow an 80 px caption: shrink the font by longest word.
+- Lying billboards are rolled 90deg: rig "look" (horizontal) becomes screen up/down and "lookY" becomes screen left/right. Aim eyes in screen terms (horror2Acting.js header) or the actor looks at the ceiling instead of the door.
+- Arms of a lying rig stick up toward the slats if posed sideways; lay them along the body (rig +y) so hands/grips sit on the torso.
+- Quick face-to-face cuts need real cuts (horror2Cam.js key[5]), not a 1-frame spline whip, and no whip blur on the cut frame.
+- Background shell jobs: `read` drops a last line without a newline, and `cd a && cmd1 & cmd2` runs cmd2 in the old directory. Use absolute paths per worker and verify the frame count.
