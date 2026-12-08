@@ -15,6 +15,7 @@ Timing source:
     over them by syllable weight. Good enough for 2-word captions; check the contact sheet.
 """
 import sys, os, re, json, shutil, subprocess, difflib
+TH = os.environ.get("VO_SIL_DB", "-32"); MIN_SIL = os.environ.get("VO_SIL_MIN", "0.12")
 
 def run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
@@ -23,15 +24,16 @@ def norm(w):
     return re.sub(r"[^0-9a-zà-ÿ]", "", w.lower())
 
 def syl(w):
-    n = len(re.findall(r"[aiueoy]+", w.lower()))
-    return max(1, n) + (0.6 if re.search(r"[.,!?;:…]$", w) else 0)
+    n = max(1, len(re.findall(r"[aiueoy]+", w.lower())))
+    letters = len(re.sub(r"[^a-zà-ÿ]", "", w.lower()))
+    return 0.5 * n + 0.5 * letters / 2.4 + 0.15
 
 def duration(wav):
     r = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav])
     return float(r.stdout.strip())
 
 def speech_regions(wav, dur):
-    r = run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "silencedetect=noise=-35dB:d=0.18", "-f", "null", "-"])
+    r = run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "silencedetect=noise=%sdB:d=%s" % (TH, MIN_SIL) + "", "-f", "null", "-"])
     sil, s0 = [], None
     for line in r.stderr.splitlines():
         m = re.search(r"silence_start: ([\d.]+)", line)
@@ -126,6 +128,17 @@ def main():
         if isinstance(data, dict): data = data.get("words", data.get("transcripts", [{}])[0].get("words", []))
         res = asr_align(words, data, dur)
     else:
+        # primary: acoustic forced alignment with Indonesian G2P (align_id.py); fallback: pause DP
+        aj = os.path.join(out, "_align_id.json")
+        r = run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "align_id.py"), wav, scr, aj])
+        if r.returncode == 0:
+            print("pocketsphinx (id G2P):", r.stdout.strip())
+            res = json.load(open(aj, encoding="utf-8")); os.remove(aj)
+            json.dump(res, open(os.path.join(out, "words.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+            print(f"{len(res)} words, voice {dur:.2f}s, last word ends {res[-1]['end']}s -> {out}")
+            print(f"frames at 30 fps: {int(round((dur + 1.0) * 30))} (VO + 1 s tail)")
+            return
+        print("forced alignment failed, falling back to pause DP:", r.stdout[-300:], r.stderr[-300:])
         regs = speech_regions(wav, dur)
         print(f"offline: {len(regs)} speech regions")
         res = offline_align(words, regs)

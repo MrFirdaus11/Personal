@@ -2,3 +2,4 @@ node_modules/
 engine3d/out/
 out/
 *.log
+__pycache__/

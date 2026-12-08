@@ -20,3 +20,10 @@
 - Dark/unlit sprites look pasted: tint actors by scene light (night blue / alarm red / power-cut dim).
 - Camera readability: portrait 9:16 has horizontal coverage = 56% of vertical; two actors need dist >= 5 m at fov ~55. Always run audit.mjs (raycast occlusion per frame) + a 0.5 s contact sheet before final render.
 - Never put the camera on the side of a raised hatch lid / behind columns that sit directly in front of statues; never route a camera path through slabs, rope, A-frame posts.
+
+## Horror ("Bawah Ranjang") lessons
+- Rotated walls: R_y(-90deg) maps local x -> world z and extrusion depth -> world -x (R_y(+90deg): local x -> world -z). Place side walls at their room edge with z centre 0 and put the door hole at local x = world z of the door; a misplaced wall hid the whole doorway (the final reveal was black).
+- Portrait 9:16 has a narrow horizontal view: a lying actor (~1.3 m long) never fits in a close shot. Frame head + torso, aim the look 0.1 m from the head, keep fov >= 40 under a bed.
+- Catmull-Rom overshoot: a far neighbour key (whip / cut) bends the held shot next to it and slides the subject off frame. Clamp tangents when a neighbour is far (horrorCam.js seg()).
+- Audit the camera against small props too: the under-bed two-shot sat inside the desk chair legs.
+- Long single words (Indonesian "membangunkannya") overflow an 80 px caption: shrink the font by longest word.

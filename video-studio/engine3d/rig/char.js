@@ -168,6 +168,7 @@ function faceSvg(P, g) {
   for (const s of [-1, 1]) {
     const ex = fx + s * sp; const open = (M.open ?? 1);
     if (eyeStyle === "blink") out.push(`<path d="M${f(ex - 0.06 * W)},${f(eyeY + 0.01 * W)} L${f(ex + 0.06 * W)},${f(eyeY + 0.01 * W)}" stroke="${col}" stroke-width="${f(0.034 * W)}" stroke-linecap="round"/>`);
+    else if (eyeStyle === "sleep") out.push(`<path d="M${f(ex - 0.07 * W)},${f(eyeY - 0.01 * W)} Q${f(ex)},${f(eyeY + 0.06 * W)} ${f(ex + 0.07 * W)},${f(eyeY - 0.01 * W)}" fill="none" stroke="${col}" stroke-width="${f(0.034 * W)}" stroke-linecap="round"/>`);
     else if (eyeStyle === "closed") out.push(`<path d="M${f(ex - 0.07 * W)},${f(eyeY + 0.025 * W)} Q${f(ex)},${f(eyeY - 0.085 * W)} ${f(ex + 0.07 * W)},${f(eyeY + 0.025 * W)}" fill="none" stroke="${col}" stroke-width="${f(0.036 * W)}" stroke-linecap="round"/>`);
     else if (eyeStyle === "solid") { out.push(`<ellipse cx="${f(ex + (P.look ?? M.look ?? 0) * 0.02 * W)}" cy="${f(eyeY)}" rx="${f(0.036 * W)}" ry="${f(0.066 * W * open)}" fill="${col}"/>`); if (E.lash) for (const q of [-1, 1]) out.push(`<path d="M${f(ex + s * 0.03 * W)},${f(eyeY - 0.05 * W * open)} l${f(s * 0.045 * W)},${f(-0.03 * W)}" stroke="${col}" stroke-width="${f(0.022 * W)}" stroke-linecap="round" fill="none"/>`); }
     else { // ring
@@ -205,6 +206,13 @@ function faceSvg(P, g) {
   else if (mo === "shockO") {
     out.push(`<ellipse cx="${f(mx)}" cy="${f(my + 0.04 * W)}" rx="${f(0.05 * W)}" ry="${f(0.075 * W)}" fill="#3a1220" stroke="${INK}" stroke-width="${f(mt)}"/><ellipse cx="${f(mx)}" cy="${f(my + 0.085 * W)}" rx="${f(0.03 * W)}" ry="${f(0.022 * W)}" fill="#e8667a"/>`);
   }
+  else if (mo === "smallO") out.push(`<ellipse cx="${f(mx)}" cy="${f(my + 0.02 * W)}" rx="${f(0.026 * W)}" ry="${f(0.034 * W)}" fill="#3a1220" stroke="${INK}" stroke-width="${f(mt * 0.8)}"/>`);
+  else if (mo === "creep") { // too-wide thin crescent grin with a tooth line
+    const gw = 0.56 * W, x0 = mx - gw / 2, y0 = my - 0.05 * W, d = `M${f(x0)},${f(y0 - 0.06 * W)} Q${f(mx)},${f(y0 + 0.26 * W)} ${f(x0 + gw)},${f(y0 - 0.06 * W)} Q${f(mx)},${f(y0 + 0.08 * W)} ${f(x0)},${f(y0 - 0.06 * W)}Z`;
+    out.push(`<path d="${d}" fill="#f4efe6" stroke="${INK}" stroke-width="${f(mt * 0.9)}" stroke-linejoin="round"/>`);
+    let tl = ""; for (let i = 1; i < 9; i++) { const u = i / 9, x = x0 + gw * u, yt = y0 - 0.03 * W + (0.2 * W) * u * (1 - u) * 1.0, yb = y0 - 0.03 * W + (0.4 * W) * u * (1 - u) * 1.0; const yq = y0 - 0.06 * W, ytop = yq + 0.28 * W * u * (1 - u), ybot = yq + 0.64 * W * u * (1 - u); tl += `M${f(x)},${f(ytop)} L${f(x)},${f(ybot)} `; }
+    out.push(`<path d="${tl}" stroke="${INK}" stroke-width="${f(mt * 0.4)}"/>`);
+  }
   if (E.mustache) out.push(E.mustache({ mx, my: my0, W, mw, INK, mouth: mo }));
   return out.join("");
 }
@@ -218,6 +226,12 @@ const MOODS = {
   angry:   { brow: { ang: -20, h: 0.004, dy: 0.012 }, eyeStyle: "ring", open: 0.78, lid: 0.3, look: 0, mouth: "grin" },
   shout:   { brow: { ang: -18, h: 0.004, dy: 0.0 }, eyeStyle: "ring", open: 0.85, lid: 0.18, mouth: "laugh", mdy: -0.01 },
   strain:  { brow: { ang: 12, h: 0.006, dy: -0.01 }, eyeStyle: "ring", open: 0.9, lid: 0.12, look: 1, mouth: "laugh", mdy: -0.02 },
+  sleep:   { brow: { ang: 4, h: 0.006, dy: 0.01 }, eyeStyle: "sleep", mouth: "flat" },
+  scared:  { brow: { ang: 20, h: 0.01, dy: -0.055 }, eyeStyle: "ring", ring: 1.2, open: 1.08, pupil: 0.45, lookY: 0, mouth: "worry" },
+  covered: { brow: { ang: 20, h: 0.01, dy: -0.055 }, eyeStyle: "ring", ring: 1.25, open: 1.1, pupil: 0.42, lookY: 0, mouth: "none" },
+  whisper: { brow: { ang: 14, h: 0.008, dy: -0.025 }, eyeStyle: "ring", open: 0.82, lid: 0.22, mouth: "smallO" },
+  pant:    { brow: { ang: 18, h: 0.008, dy: -0.04 }, eyeStyle: "ring", open: 1.0, pupil: 0.6, lookY: 0, mouth: "shockO" },
+  creepy:  { brow: { ang: -6, h: 0.006, dy: 0.0 }, eyeStyle: "ring", ring: 1.2, open: 1.05, pupil: 0.3, lookY: 0, look: 0, mouth: "creep" },
   smirk:   { brow: { ang: 0, h: 0.01, dy: -0.005, asym: -0.025 }, mouth: "smirk" },
 };
 
