@@ -31,3 +31,10 @@
 - Arms of a lying rig stick up toward the slats if posed sideways; lay them along the body (rig +y) so hands/grips sit on the torso.
 - Quick face-to-face cuts need real cuts (horror2Cam.js key[5]), not a 1-frame spline whip, and no whip blur on the cut frame.
 - Background shell jobs: `read` drops a last line without a newline, and `cd a && cmd1 & cmd2` runs cmd2 in the old directory. Use absolute paths per worker and verify the frame count.
+- Part 3 (hallway + wake-up): these cartoon heads are ~0.5 m wide. A close-up needs >= 1.3 m distance at fov 34-40; at 1 m the head fills the frame.
+- Over-the-shoulder shots in a narrow hallway: put the camera above the near actor's head top (child head top ~1.26 m, so camera >= 1.45 m) and 0.3 m to the side. At head height the child's hair blacks out the other face.
+- Billboards always face the camera, so screen directions change from shot to shot. Pass `view.side(worldPoint)` to the acting code, and aim eyes, reaching arms and the ghost hand side from it (horror3Acting.js).
+- A half-open door hides anything "behind" it from the doorway. Stand the figure just past the door's free edge so the face peeks out, and check it with a preview frame.
+- A lying sprite in bed seen from above sinks into the blanket box: the vertical plane's lower half disappears. Lower the blanket (or raise the hip) and shoot from about head height.
+- A seated sprite with dangling legs reads as standing next to the bed. Seat her inside the bed volume so the mattress hides the legs, and hide her when the camera drops under the bed.
+- Run Python scripts that import the studio's own modules (sfxlib) without -I. Keep -I for scripts that read downloaded data.
