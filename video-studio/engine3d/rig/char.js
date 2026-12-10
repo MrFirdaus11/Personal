@@ -254,6 +254,11 @@ const MOODS = {
   creepyWide: { brow: { ang: -10, h: 0.006, dy: 0.01 }, eyeStyle: "ring", ring: 1.25, open: 1.12, pupil: 0.26, lookY: 0, look: 0, mouth: "creep", gw: 0.74 },
   hold:    { brow: { ang: 22, h: 0.01, dy: -0.06 }, eyeStyle: "ring", ring: 1.25, open: 1.12, pupil: 0.4, lookY: 0, mouth: "flat" },
   smirk:   { brow: { ang: 0, h: 0.01, dy: -0.005, asym: -0.025 }, mouth: "smirk" },
+  frown:   { brow: { ang: -16, h: 0.004, dy: 0.015 }, eyeStyle: "ring", open: 0.86, lid: 0.24, mouth: "worry" },
+  sniff:   { brow: { ang: 12, h: 0.01, dy: -0.025, asym: -0.02 }, eyeStyle: "ring", open: 0.7, lid: 0.42, mouth: "flat" },
+  cold:    { brow: { ang: 20, h: 0.008, dy: -0.035 }, eyeStyle: "ring", open: 0.92, lid: 0.1, pupil: 0.8, mouth: "grin" },
+  relief:  { brow: { ang: 10, h: 0.012, dy: -0.012 }, eyeStyle: "closed", mouth: "smile", depth: 0.05 },
+  talk:    { brow: { ang: 4, h: 0.012, dy: -0.01 }, mouth: "smallO" },
 };
 
 function glassesSvg(P, g) {

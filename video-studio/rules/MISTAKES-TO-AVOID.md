@@ -38,3 +38,11 @@
 - A lying sprite in bed seen from above sinks into the blanket box: the vertical plane's lower half disappears. Lower the blanket (or raise the hip) and shoot from about head height.
 - A seated sprite with dangling legs reads as standing next to the bed. Seat her inside the bed volume so the mattress hides the legs, and hide her when the camera drops under the bed.
 - Run Python scripts that import the studio's own modules (sfxlib) without -I. Keep -I for scripts that read downloaded data.
+- Taxi short (a car interior): the user asked to keep the boy's face from "Bawah Ranjang" for the driver. A user request to reuse a face overrides the fresh-cast rule; reuse the head def (`{...anak}`) and change only the body and clothes.
+- Inside a 2.2 m-wide car, a 9:16 frame is only ~0.45 m wide at 1 m with fov 44, so the driver's head fills it. Put the camera against the far door (about 1.4 m away) with fov 50-58, or shoot from outside through the glass.
+- From the back seat, the driver's head sits right behind his headrest. Raise the camera (about 1.65 m, under the 1.76 m headliner) and offset it 0.35 m sideways so the line of sight clears the headrest. Keep the camera >= 8 cm from the roof liner and the mirror box (audit "inside").
+- Two people in one portrait frame have to be within about ±15° of the look direction. Line them up from the camera, e.g. the final driver + passenger shot through the windshield from the front right.
+- With a fixed car and a scrolling world, a car-fixed camera can't keep someone on the road in frame (the keeper ran from 8 m ahead). Use road-fixed camera points (taxiCam.js `Rd(x, y, s)`) for anything that happens on the road.
+- Seated sprites: clip the sprite below the seat with a material clipping plane (`renderer.localClippingEnabled`) so the legs never poke through the floor or doors.
+- A frost texture made of long lines reads as cracked glass. Use misted edges with small crystals, and leave the windshield clear (defroster) so the front shots stay readable.
+- Mirror POV: render from the mirror, flip the canvas with CSS `scaleX(-1)`, and widen the fov (about 50-56), because the mirror frame overlay only shows about 30% of the frame height.
