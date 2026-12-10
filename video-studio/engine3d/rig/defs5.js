@@ -110,4 +110,28 @@ export const penjaga = {
     return s;
   },
 };
+
+// ------------------------------------------------------------------ ARMAN (alive): the passenger's face in life, for the photos (Part 2)
+// same long face and eyes as PENUMPANG, but warm skin, dry neat side-parted hair (eyes visible), a clean white shirt.
+export const arman = {
+  ...penumpang, name: "Arman", note: "penumpang semasa hidup: kulit sehat, rambut kering rapi, kemeja putih bersih",
+  skin: "#d8a47a", cloth: "#f7f6f0",
+  eyes: { ...penumpang.eyes, lid: 0.0, browCol: "#1a1416", mouthCol: "#8a3a3a" },
+  hairBack: ({ a, b, hx, hy, spline, lwHead }) => { const pts = []; const n = 20; for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; pts.push([hx + a * 1.06 * Math.cos(t), hy - b * 0.18 + b * 0.92 * Math.sin(t) * (Math.sin(t) > 0 ? 0.5 : 1.0)]); }
+    return `<path d="${spline(pts, true)}" fill="#1c1714" stroke="${INK}" stroke-width="${f(lwHead * 0.85)}" stroke-linejoin="round"/>`; },
+  hairFront: ({ a, b, hx, hy, ph, rad, spline, lwHead }) => { // a neat side part, swept to his left, forehead clear
+    const outer = spline([ph(rad(188), 1.05), ph(rad(220), 1.09), ph(rad(260), 1.1), ph(rad(300), 1.09), ph(rad(335), 1.06), ph(rad(355), 1.03)], false);
+    const inner = spline([[hx + a * 1.0, hy - b * 0.12], [hx + a * 0.55, hy - b * 0.5], [hx - a * 0.05, hy - b * 0.6], [hx - a * 0.32, hy - b * 0.72], [hx - a * 0.6, hy - b * 0.5], [hx - a * 0.98, hy - b * 0.2]], false);
+    return `<path d="${J(outer, inner)}" fill="#1c1714" stroke="${INK}" stroke-width="${f(lwHead * 0.8)}" stroke-linejoin="round"/>` +
+      `<path d="M${f(hx - a * 0.32)},${f(hy - b * 0.74)} Q${f(hx - a * 0.36)},${f(hy - b * 0.92)} ${f(hx - a * 0.3)},${f(hy - b * 1.05)} M${f(hx - a * 0.1)},${f(hy - b * 0.88)} Q${f(hx + a * 0.3)},${f(hy - b * 0.96)} ${f(hx + a * 0.6)},${f(hy - b * 0.78)}" fill="none" stroke="#5a4a40" stroke-width="${f(lwHead * 0.45)}" stroke-linecap="round" opacity="0.8"/>`; },
+  faceExtra: ({ W, H, hx, hy }) => `<ellipse cx="${f(hx - 0.26 * W)}" cy="${f(hy + 0.2 * H)}" rx="${f(0.06 * W)}" ry="${f(0.03 * W)}" fill="#e2706a" opacity="0.3"/><ellipse cx="${f(hx + 0.26 * W)}" cy="${f(hy + 0.2 * H)}" rx="${f(0.06 * W)}" ry="${f(0.03 * W)}" fill="#e2706a" opacity="0.3"/>`,
+  clothing: ({ W, torsoTop, torsoBottom, torsoH, lwBody, f, darken, lighten, P }) => {
+    let s = "";
+    for (const s2 of [-1, 1]) s += `<path d="M${f(s2 * 0.02 * W)},${f(torsoTop - 4)} L${f(s2 * 0.28 * W)},${f(torsoTop - 6)} L${f(s2 * 0.18 * W)},${f(torsoTop + 0.13 * torsoH)} Z" fill="#ffffff" stroke="${INK}" stroke-width="${f(lwBody * 0.55)}" stroke-linejoin="round"/>`;
+    s += `<path d="M0,${f(torsoTop + 0.04 * torsoH)} L0,${f(torsoBottom + 10)}" stroke="${darken(P.cloth, 0.18)}" stroke-width="${f(lwBody * 0.5)}"/>`;
+    for (const k of [0.18, 0.38, 0.58, 0.78]) s += `<circle cx="${f(0.03 * W)}" cy="${f(torsoTop + k * torsoH)}" r="${f(0.017 * W)}" fill="#e8e6dc" stroke="${INK}" stroke-width="${f(lwBody * 0.25)}"/>`;
+    s += `<rect x="${f(-0.3 * W)}" y="${f(torsoTop + 0.3 * torsoH)}" width="${f(0.18 * W)}" height="${f(0.16 * torsoH)}" rx="3" fill="${darken(P.cloth, 0.04)}" stroke="${INK}" stroke-width="${f(lwBody * 0.4)}"/>`;
+    return s;
+  },
+};
 export const CHARS = [sopir, penumpang, penjaga];

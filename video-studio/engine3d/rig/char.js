@@ -98,7 +98,9 @@ export function buildCharacter(P, uid = "c") {
   const armSvg = (s, A, key) => {
     const sy = torsoTop + 0.2 * P.torsoH, sxp = cx + s * widthAt(sy) / 2 * 0.92;
     const e = [sxp + A.e[0] * W, sy + A.e[1] * W], h = [sxp + A.h[0] * W, sy + A.h[1] * W]; handPts[key] = Tpt(h); elbowPts[key] = e; elbowPts[key + 'h'] = h;
-    return `<path d="${spline([[sxp, sy], e, h], false)}" fill="none" stroke="${INK}" stroke-width="${f(lwLimb * 0.92)}" stroke-linecap="round" stroke-linejoin="round"/>` +
+    // P.armRim (optional): a pale rim under the ink line, so a stick arm still reads against a night background
+    const rim = P.armRim ? `<path d="${spline([[sxp, sy], e, h], false)}" fill="none" stroke="${P.armRim}" stroke-opacity="0.75" stroke-width="${f(lwLimb * 1.9)}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${f(h[0])}" cy="${f(h[1])}" r="${f(lwLimb * ((A.hr ?? 1.5) + 0.5))}" fill="${P.armRim}" fill-opacity="0.75"/>` : "";
+    return rim + `<path d="${spline([[sxp, sy], e, h], false)}" fill="none" stroke="${INK}" stroke-width="${f(lwLimb * 0.92)}" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<circle cx="${f(e[0])}" cy="${f(e[1])}" r="${f(lwLimb * 0.62)}" fill="${INK}"/>` +
       `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="${f(lwLimb * (A.hr ?? 1.5))}" fill="${INK}"/>` +
       (A.bracelet ? `<ellipse cx="${f(e[0] + (h[0] - e[0]) * 0.8)}" cy="${f(e[1] + (h[1] - e[1]) * 0.8)}" rx="${f(lwLimb * 2.2)}" ry="${f(lwLimb * 1.3)}" fill="none" stroke="#f0c850" stroke-width="${f(lwLimb * 0.8)}"/><circle cx="${f(e[0] + (h[0] - e[0]) * 0.8 + lwLimb * 2.0)}" cy="${f(e[1] + (h[1] - e[1]) * 0.8)}" r="${f(lwLimb * 0.7)}" fill="#ff7a8a" stroke="${INK}" stroke-width="${f(lwLimb * 0.15)}"/>` : "");

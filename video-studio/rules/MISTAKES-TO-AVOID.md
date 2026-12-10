@@ -46,3 +46,9 @@
 - Seated sprites: clip the sprite below the seat with a material clipping plane (`renderer.localClippingEnabled`) so the legs never poke through the floor or doors.
 - A frost texture made of long lines reads as cracked glass. Use misted edges with small crystals, and leave the windshield clear (defroster) so the front shots stay readable.
 - Mirror POV: render from the mirror, flip the canvas with CSS `scaleX(-1)`, and widen the fov (about 50-56), because the mirror frame overlay only shows about 30% of the frame height.
+- Taxi Part 2 (a continuation): keep the cast and the exact place where Part 1 ended (a fixed `d`, so the warung stands where it was). Add parts behind options (`buildTaxi(scene, { splitDoor: true })`) so Part 1 still renders unchanged.
+- Ink stick arms disappear against a night background. Give night actors `armRim` (a pale stroke under the ink line, rig/char.js), or the gesture and the phone in the hand don't read.
+- Hand props: compute the prop's world position from the rig's hand point (`r.hands`: world y = anchor.y + 0.035 - hy·K, x = hx·K on the billboard plane, pulled 4 cm toward the camera). Don't guess a fixed spot.
+- A phone screen the audience has to read: make it a POV insert. Put the phone 0.3 m in front of the lens, hide the actors, and show the grip as ink dots (the style's hands). A phone held by a sprite is too small to read.
+- Someone behind a counter shows only from the neck up (counter 1.05 m, head bottom ~1.04 m), and props on the counter (a kettle) block the close-ups. Bring the keeper out in front of the counter, and check the line of sight to each face for props.
+- Cartoon heads are ~0.5 m wide: a standing MCU wants ~2 m distance and fov 40-46, with the look point 0.2 m below the head centre. Otherwise the top of the head is cropped.
