@@ -134,4 +134,41 @@ export const arman = {
     return s;
   },
 };
-export const CHARS = [sopir, penumpang, penjaga];
+
+// ------------------------------------------------------------------ ISTRI ARMAN (Part 3) — NEW: slight, oval face, plum kerudung
+// framing the face and draping over the shoulders, a sage daster with small flowers, eyes swollen and red from crying.
+const kerudung = "#6a4f78", kerudungDk = "#4a3456";
+export const istri = {
+  name: "Istri", note: "istri Arman: kerudung ungu tua, daster hijau sage bermotif bunga, mata sembap",
+  headW: 212, headH: 240, chinTaper: 0.16, chinDrop: 0.03, overlap: 0.12, faceShift: 0.0,
+  torsoProfile: [0.5, 0.64, 0.7, 0.76, 0.86, 0.94], torsoH: 262, leg: 168, stance: 0.1, knee: 0.008,
+  skin: "#c9966e", cloth: "#7f9270", shoe: "#5a3a30", sole: "#8a6a58",
+  eyes: { style: "ring", rx: 0.062, pr: 0.025, lid: 0.32, sp: 0.16, y: 0.55, browY: 0.43, browLen: 0.13, browT: 0.028, browCol: "#2a1c1c", mw: 0.11, mt: 0.028, mouthY: 0.77, mouthCol: "#7a3030" },
+  arms: { L: { e: [-0.3, 0.36], h: [-0.34, 0.74], hr: 1.3 }, R: { e: [0.3, 0.36], h: [0.34, 0.74], hr: 1.3 } },
+  hairBack: ({ a, b, hx, hy, spline, lwHead }) => { // the kerudung's back, falling to the shoulders
+    const pts = []; for (let i = 0; i < 24; i++) { const t = (i / 24) * Math.PI * 2, s = Math.sin(t); pts.push([hx + a * 1.16 * Math.cos(t) * (s > 0 ? 1.08 : 1), hy - b * 0.02 + b * 1.12 * s * (s > 0 ? 1.12 : 1)]); }
+    return `<path d="${spline(pts, true)}" fill="${kerudungDk}" stroke="${INK}" stroke-width="${f(lwHead * 0.85)}" stroke-linejoin="round"/>`; },
+  hairFront: ({ a, b, hx, hy, spline, lwHead }) => { // the front: a band over the forehead, framing the face down to the chin
+    const outer = [], inner = []; for (let i = 0; i < 28; i++) { const t = (i / 28) * Math.PI * 2, s = Math.sin(t), c = Math.cos(t); outer.push([hx + a * 1.13 * c, hy + b * 1.1 * s * (s > 0 ? 1.06 : 1)]); inner.push([hx + a * 0.8 * c, hy + b * 0.1 + b * (s > 0 ? 0.86 : 0.66) * s]); }
+    return `<path d="${spline(outer, true)} ${spline(inner, true)}" fill="${kerudung}" fill-rule="evenodd" stroke="${INK}" stroke-width="${f(lwHead * 0.8)}" stroke-linejoin="round"/>` +
+      `<path d="M${f(hx - a * 0.7)},${f(hy - b * 0.68)} Q${f(hx)},${f(hy - b * 0.8)} ${f(hx + a * 0.7)},${f(hy - b * 0.68)}" fill="none" stroke="#8c72a0" stroke-width="${f(lwHead * 0.5)}" stroke-linecap="round" opacity="0.8"/>`; },
+  neckLayer: ({ W, torsoTop, torsoH, lwBody, f }, headBottom, hx) => // the kerudung drape over the chest
+    `<path d="M${f(hx - 0.62 * W)},${f(torsoTop - 0.12 * W)} Q${f(hx - 0.66 * W)},${f(torsoTop + 0.3 * torsoH)} ${f(hx - 0.1 * W)},${f(torsoTop + 0.42 * torsoH)} L${f(hx + 0.1 * W)},${f(torsoTop + 0.42 * torsoH)} Q${f(hx + 0.66 * W)},${f(torsoTop + 0.3 * torsoH)} ${f(hx + 0.62 * W)},${f(torsoTop - 0.12 * W)}Z" fill="${kerudung}" stroke="${INK}" stroke-width="${f(lwBody * 0.7)}" stroke-linejoin="round"/>` +
+    `<path d="M${f(hx - 0.3 * W)},${f(torsoTop + 0.1 * torsoH)} Q${f(hx)},${f(torsoTop + 0.3 * torsoH)} ${f(hx + 0.3 * W)},${f(torsoTop + 0.1 * torsoH)}" fill="none" stroke="${kerudungDk}" stroke-width="${f(lwBody * 0.5)}" stroke-linecap="round"/>`,
+  faceExtra: ({ W, H, hx, hy }) => { // swollen, red-rimmed eyes; a pink nose tip
+    const ey = hy - H / 2 + 0.55 * H; let s = "";
+    for (const s2 of [-1, 1]) { const x = hx + s2 * 0.16 * W; s += `<ellipse cx="${f(x)}" cy="${f(ey + 0.06 * W)}" rx="${f(0.085 * W)}" ry="${f(0.038 * W)}" fill="#d0606a" opacity="0.45"/><path d="M${f(x - 0.075 * W)},${f(ey + 0.075 * W)} Q${f(x)},${f(ey + 0.115 * W)} ${f(x + 0.075 * W)},${f(ey + 0.075 * W)}" fill="none" stroke="#8a3a40" stroke-width="${f(0.012 * W)}" stroke-linecap="round" opacity="0.8"/><ellipse cx="${f(x)}" cy="${f(ey - 0.045 * W)}" rx="${f(0.075 * W)}" ry="${f(0.03 * W)}" fill="#d0606a" opacity="0.3"/>`; }
+    return s + `<ellipse cx="${f(hx)}" cy="${f(hy + 0.12 * H)}" rx="${f(0.035 * W)}" ry="${f(0.025 * W)}" fill="#d0606a" opacity="0.4"/>`; },
+  frontCloth: ({ W, torsoBottom, torsoH, lwBody, f, P, lighten, darken, wd }) => { // the daster's long skirt, down to the shins
+    const y0 = torsoBottom - 0.06 * torsoH, y1 = torsoBottom + 0.74 * P.leg, w0 = wd[5] * 0.5, w1 = wd[5] * 0.62;
+    let s = `<path d="M${f(-w0)},${f(y0)} L${f(-w1)},${f(y1)} Q${f(0)},${f(y1 + 0.05 * W)} ${f(w1)},${f(y1)} L${f(w0)},${f(y0)}Z" fill="${P.cloth}"/><path d="M${f(-w0)},${f(y0)} L${f(-w1)},${f(y1)} Q${f(0)},${f(y1 + 0.05 * W)} ${f(w1)},${f(y1)} L${f(w0)},${f(y0)}" fill="none" stroke="${INK}" stroke-width="${f(lwBody * 0.85)}" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 9; i++) { const u = ((i * 0.618) % 1) - 0.5, v = (i * 0.37) % 1; const y = y0 + (0.12 + 0.8 * v) * (y1 - y0), x = u * 1.6 * (w0 + (w1 - w0) * v);
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(0.028 * W)}" fill="${lighten(P.cloth, 0.45)}"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(0.01 * W)}" fill="#e8c860"/>`; }
+    return s + `<path d="M${f(-w0 * 0.3)},${f(y0 + 0.1 * (y1 - y0))} L${f(-w1 * 0.35)},${f(y1 - 0.02 * W)}" stroke="${darken(P.cloth, 0.2)}" stroke-width="${f(lwBody * 0.45)}" fill="none"/>`; },
+  clothing: ({ W, torsoTop, torsoBottom, torsoH, lwBody, f, darken, lighten, P }) => { // daster: small flowers, a tie at the waist
+    let s = ""; for (let i = 0; i < 30; i++) { const u = (i * 0.618) % 1, v = (i * 0.414) % 1; const x = (u - 0.5) * 1.8 * W, y = torsoTop + (0.15 + 0.85 * v) * torsoH;
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(0.028 * W)}" fill="${lighten(P.cloth, 0.45)}"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(0.01 * W)}" fill="#e8c860"/>`; }
+    s += `<path d="M${f(-2 * W)},${f(torsoTop + 0.55 * torsoH)} L${f(2 * W)},${f(torsoTop + 0.55 * torsoH)}" stroke="${darken(P.cloth, 0.25)}" stroke-width="${f(lwBody * 0.8)}"/>`;
+    return s; },
+};
+export const CHARS = [sopir, penumpang, penjaga, istri];

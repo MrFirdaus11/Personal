@@ -43,17 +43,18 @@ function slab(p0, p1, w, mat) { // a flat sheet between two points in the y-z pl
 
 function buildCar(H, opts = {}) {
   const SD = !!opts.splitDoor; // Part 2: the driver's (+x) front door is its own hinged group (H.door)
+  const RD = SD && !!opts.rearDoor; // Part 3: the rear (+x) door is hinged too (H.rdoor); opts.knobs: door lock knobs (H.knobs)
   const car = new THREE.Group(); H.car = car;
   const paint = "#2f6b4f", paintDk = "#1f4a37", trim = "#1a1a20", seatC = "#4c4c5a", dashC = "#26262c";
   // ---------- lower shell (hollow cabin between z -1.65..1.75)
   car.add(at(box(2.2, 0.62, 1.1, paint, { r: 0.12 }), 0, 0.59, -2.2)); // hood block
   car.add(at(box(2.2, 0.6, 0.8, paint, { r: 0.12 }), 0, 0.6, 2.15)); // trunk block
   for (const s of [-1, 1]) if (!(SD && s > 0)) car.add(at(box(0.07, 0.68, 3.45, paint, { r: 0.03 }), s * 1.065, 0.6, 0.05)); // doors
-  if (SD) car.add(at(box(0.07, 0.68, 1.475, paint, { r: 0.03 }), 1.065, 0.6, 1.0375)); // rear door (+x)
+  if (SD && !RD) car.add(at(box(0.07, 0.68, 1.475, paint, { r: 0.03 }), 1.065, 0.6, 1.0375)); // rear door (+x)
   car.add(at(box(2.1, 0.1, 3.45, "#1d1d22", { r: 0.02, out: false }), 0, 0.22, 0.05)); // floor pan
   car.add(at(box(2.2, 0.16, 0.18, "#bfc3c8", { r: 0.06 }), 0, 0.4, -2.78)); car.add(at(box(2.2, 0.16, 0.18, "#bfc3c8", { r: 0.06 }), 0, 0.4, 2.58)); // bumpers
   // yellow side stripe + door seams + handles
-  for (const s of [-1, 1]) { if (SD && s > 0) { car.add(at(box(0.012, 0.07, 0.95, "#f2c430", { out: false }), 1.105, 0.72, -2.125)); car.add(at(box(0.012, 0.07, 2.1, "#f2c430", { out: false }), 1.105, 0.72, 1.35)); } else car.add(at(box(0.012, 0.07, 5.0, "#f2c430", { out: false }), s * 1.105, 0.72, -0.1)); car.add(at(box(0.012, 0.6, 0.012, paintDk, { out: false }), s * 1.105, 0.62, 0.3)); for (const z of (SD && s > 0 ? [0.95] : [-0.35, 0.95])) car.add(at(box(0.03, 0.04, 0.18, "#c8ccd2", { r: 0.01 }), s * 1.11, 0.86, z)); }
+  for (const s of [-1, 1]) { if (SD && s > 0) { car.add(at(box(0.012, 0.07, 0.95, "#f2c430", { out: false }), 1.105, 0.72, -2.125)); if (RD) car.add(at(box(0.012, 0.07, 0.65, "#f2c430", { out: false }), 1.105, 0.72, 2.075)); else car.add(at(box(0.012, 0.07, 2.1, "#f2c430", { out: false }), 1.105, 0.72, 1.35)); } else car.add(at(box(0.012, 0.07, 5.0, "#f2c430", { out: false }), s * 1.105, 0.72, -0.1)); car.add(at(box(0.012, 0.6, 0.012, paintDk, { out: false }), s * 1.105, 0.62, 0.3)); for (const z of (SD && s > 0 ? (RD ? [] : [0.95]) : [-0.35, 0.95])) car.add(at(box(0.03, 0.04, 0.18, "#c8ccd2", { r: 0.01 }), s * 1.11, 0.86, z)); }
   // grille + headlights + plate
   car.add(at(box(1.1, 0.18, 0.04, "#18181c", { r: 0.02 }), 0, 0.62, -2.76));
   H.heads = []; for (const s of [-1, 1]) { const hl = at(box(0.42, 0.16, 0.06, "#fff6d8", { emissive: "#fff0c0", ei: 1.4, r: 0.04 }), s * 0.72, 0.66, -2.77); car.add(hl); const g = glow(0xfff0c0, 1.3, 0.75); g.position.set(s * 0.72, 0.66, -2.84); car.add(g); H.heads.push(g); }
@@ -76,7 +77,7 @@ function buildCar(H, opts = {}) {
     const off = mat === fm ? 0.004 : 0;
     if (mat === gm) { const ws = slab([-1.65, 0.95], [-1.1, 1.78], 2.08, mat); car.add(ws); }
     const rs = slab([1.75, 0.95], [1.25, 1.78], 2.08, mat); rs.position.z += off; car.add(rs);
-    for (const s of [-1, 1]) { if (SD && s > 0) { car.add(sideGlass(1.06 - off, [[0.3, 0.95], [0.3, 1.78], [1.25, 1.78], [1.75, 0.95]], mat)); continue; } car.add(sideGlass(s * (1.06 - off), [[-1.65, 0.95], [-1.1, 1.78], [1.25, 1.78], [1.75, 0.95]], mat)); }
+    for (const s of [-1, 1]) { if (SD && s > 0) { if (!RD) car.add(sideGlass(1.06 - off, [[0.3, 0.95], [0.3, 1.78], [1.25, 1.78], [1.75, 0.95]], mat)); continue; } car.add(sideGlass(s * (1.06 - off), [[-1.65, 0.95], [-1.1, 1.78], [1.25, 1.78], [1.75, 0.95]], mat)); }
   }
   // ---------- interior
   car.add(at(box(2.1, 0.36, 0.55, dashC, { r: 0.08 }), 0, 0.78, -1.42)); // dashboard
@@ -115,14 +116,22 @@ function buildCar(H, opts = {}) {
   for (const z of [0.78, 1.1]) car.add(at(box(1.9, 0.005, 0.01, "#2c2c35", { out: false }), 0, 0.525, z));
   // door cards inside
   for (const s of [-1, 1]) if (!(SD && s > 0)) car.add(at(box(0.03, 0.4, 3.3, "#2e2e36", { r: 0.01, out: false }), s * 1.02, 0.72, 0.05));
-  if (SD) { car.add(at(box(0.03, 0.4, 1.42, "#2e2e36", { r: 0.01, out: false }), 1.02, 0.72, 1.03));
+  if (SD) { if (!RD) car.add(at(box(0.03, 0.4, 1.42, "#2e2e36", { r: 0.01, out: false }), 1.02, 0.72, 1.03));
     // the hinged front door: pivot on the A-pillar (z -1.65); local z 0..1.95 runs back to the B-pillar
     const dg = H.door = new THREE.Group(); dg.position.set(1.065, 0, -1.65); car.add(dg);
     dg.add(at(box(0.07, 0.68, 1.93, paint, { r: 0.03 }), 0, 0.6, 0.975)); dg.add(at(box(0.012, 0.07, 1.93, "#f2c430", { out: false }), 0.04, 0.72, 0.975));
     dg.add(at(box(0.03, 0.04, 0.18, "#c8ccd2", { r: 0.01 }), 0.045, 0.86, 1.3)); dg.add(at(box(0.03, 0.4, 1.88, "#2e2e36", { r: 0.01, out: false }), -0.045, 0.72, 0.975));
     dg.add(at(box(0.05, 0.05, 1.42, paint, { r: 0.015 }), 0, 1.78, 1.24)); dg.add(at(box(0.05, 0.86, 0.05, paint, { r: 0.015 }), 0, 1.36, 1.93)); // window frame
     dg.add(at(box(0.05, 0.02, 0.3, "#141418", { out: false }), -0.05, 0.9, 1.6)); // inner pull handle
-    const gd = sideGlass(-0.005, [[0, 0.95], [0.55, 1.78], [1.93, 1.78], [1.93, 0.95]], gm); dg.add(gd); const fd = sideGlass(-0.009, [[0, 0.95], [0.55, 1.78], [1.93, 1.78], [1.93, 0.95]], fm); dg.add(fd); }
+    const gd = sideGlass(-0.005, [[0, 0.95], [0.55, 1.78], [1.93, 1.78], [1.93, 0.95]], gm); dg.add(gd); const fd = sideGlass(-0.009, [[0, 0.95], [0.55, 1.78], [1.93, 1.78], [1.93, 0.95]], fm); dg.add(fd);
+    if (RD) { // the rear door: pivot on the B-pillar (z 0.3); local z 0..1.45
+      const rg = H.rdoor = new THREE.Group(); rg.position.set(1.065, 0, 0.3); car.add(rg);
+      rg.add(at(box(0.07, 0.68, 1.45, paint, { r: 0.03 }), 0, 0.6, 0.725)); rg.add(at(box(0.012, 0.07, 1.45, "#f2c430", { out: false }), 0.04, 0.72, 0.725));
+      rg.add(at(box(0.03, 0.04, 0.18, "#c8ccd2", { r: 0.01 }), 0.045, 0.86, 0.65)); rg.add(at(box(0.03, 0.4, 1.4, "#2e2e36", { r: 0.01, out: false }), -0.045, 0.72, 0.72));
+      rg.add(at(box(0.05, 0.05, 0.95, paint, { r: 0.015 }), 0, 1.78, 0.475)); rg.add(at(box(0.05, 0.02, 0.3, "#141418", { out: false }), -0.05, 0.9, 0.3));
+      rg.add(sideGlass(-0.005, [[0.02, 0.95], [0.02, 1.78], [0.95, 1.78], [1.45, 0.95]], gm)); rg.add(sideGlass(-0.009, [[0.02, 0.95], [0.02, 1.78], [0.95, 1.78], [1.45, 0.95]], fm)); }
+    if (opts.knobs) { H.knobs = []; const kn = (parent, x, z) => { const k = at(rcyl(0.009, 0.009, 0.06, "#c8c4b8", { r: 0.004 }), x, 0.985, z); k.userData.y0 = 0.985; parent.add(k); H.knobs.push(k); };
+      kn(dg, -0.05, 1.8); if (RD) kn(H.rdoor, -0.05, 0.75); kn(car, -1.015, -0.2); kn(car, -1.015, 1.45); } }
   // wet mud on the rear seat + puddle on the floor mat (opacity ramps up during the ride)
   H.mud = []; const mudT = ctex(256, 256, (g, W, Hh) => { g.clearRect(0, 0, W, Hh); for (let i = 0; i < 26; i++) { const x = W / 2 + (rnd() - 0.5) * W * 0.55, y = Hh / 2 + (rnd() - 0.5) * Hh * 0.55, r = 18 + rnd() * 40; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(120,84,46,.95)"); gr.addColorStop(0.7, "rgba(104,72,40,.75)"); gr.addColorStop(1, "rgba(104,72,40,0)"); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } g.fillStyle = "rgba(160,200,220,.5)"; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(W / 2 + (rnd() - 0.5) * 100, Hh / 2 + (rnd() - 0.5) * 100, 8 + rnd() * 10, 4 + rnd() * 5, 0, 0, 7); g.fill(); } });
   for (const [x, y, z, w, d] of [[-0.05, 0.526, 0.95, 0.7, 0.52], [-0.5, 0.275, 0.42, 0.72, 0.42]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: mudT, transparent: true, opacity: 0, roughness: 0.25, metalness: 0.1, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); car.add(m); H.mud.push(m); }

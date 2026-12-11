@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#d8d4cc"><div id="s" style="display:flex;flex-wrap:wrap;width:720px"></div>
+<script type="module">
+import { buildCharacter } from "/rig/char.js"; import { sopir, istri, arman } from "/rig/defs5.js";
+const rows=[[istri,"worry"],[istri,"sniff"],[istri,"shock"],[istri,"talk"],[istri,"scared"],[istri,"relief"],[istri,"cold"],[istri,"deadpan"],[sopir,"scared"],[sopir,"shock"],[arman,"deadpan"],[sopir,"worry"]];
+let h="";rows.forEach(([P,m],i)=>{const r=buildCharacter({...P,mood:m},"c"+i);const Bs=i<4?900:1500;h+=`<svg width="180" height="300" viewBox="${-Bs/2*0.6} ${-Bs+80} ${Bs*0.6} ${Bs}"><defs>${r.defs}</defs>${r.body}</svg>`;});
+document.getElementById("s").innerHTML=h;window.__ready=true;window.renderFrame=async()=>{};
+</script>
