@@ -1,325 +1,135 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portofolio pribadi yang menampilkan proyek, keahlian, dan pengalaman di bidang frontend development.">
-  <meta name="keywords" content="portofolio, frontend developer, web developer, HTML, CSS, JavaScript">
-  <meta name="author" content="Reza Mehdikhanlou">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firdaus | Pembuat website dan aplikasi di Lubuklinggau</title>
+  <meta name="description" content="Website pribadi Firdaus, lulusan Sistem Informasi dari Lubuklinggau. Membuat company profile, toko online, sistem booking, dan aplikasi Android.">
+  <meta name="author" content="Firdaus">
+  <meta name="theme-color" content="#FFC52E">
+  <link rel="canonical" href="https://portfolio-personal-psi-peach.vercel.app/">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Reza Mehdikhanlou | Frontend Developer">
-  <meta property="og:description" content="Membuat antarmuka web yang intuitif dan berperforma tinggi untuk solusi digital.">
-  <meta property="og:image" content="assets/profile.png">
   <meta property="og:type" content="website">
-
-  <!-- Twitter Card -->
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://portfolio-personal-psi-peach.vercel.app/">
+  <meta property="og:title" content="Firdaus | Pembuat website dan aplikasi">
+  <meta property="og:description" content="Lihat dan buka langsung website serta aplikasi yang saya buat.">
+  <meta property="og:image" content="https://portfolio-personal-psi-peach.vercel.app/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Reza Mehdikhanlou | Frontend Developer">
-  <meta name="twitter:description" content="Membuat antarmuka web yang intuitif dan berperforma tinggi untuk solusi digital.">
-  <meta name="twitter:image" content="assets/profile.png">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <title>Reza Mehdikhanlou | Frontend Developer</title>
 </head>
 <body>
+  <a class="skip" href="#karya">Langsung ke karya</a>
 
-  <!-- Toast -->
-  <div id="toast" class="toast"></div>
-
-  <!-- Navbar -->
-  <nav class="navbar" id="home">
-    <a href="#home" class="navbar__logo"><i class="ri-code-s-slash-line"></i> Reza.</a>
-
-    <div class="navbar__menu">
-      <a href="#home" class="navbar__link">Beranda</a>
-      <a href="#projects" class="navbar__link">Proyek</a>
-      <a href="#skills" class="navbar__link">Keahlian</a>
-      <a href="#about" class="navbar__link">Tentang</a>
-      <a href="#contact" class="navbar__link">Kontak</a>
-    </div>
-
-    <div class="navbar__actions">
-      <div class="navbar__location">
-        <h5 id="location">Mendeteksi...</h5>
-        <p id="clock">--:-- --</p>
+  <header class="hero" id="atas">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="nav__logo" href="#atas">Firdaus</a>
+      <div class="nav__links">
+        <a href="#karya">Karya</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#tentang">Tentang</a>
       </div>
-      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
-        <i class="ri-moon-line"></i>
-      </button>
-      <a href="#contact" class="btn">Dapatkan Penawaran</a>
-    </div>
+      <a class="btn btn--ink btn--small" href="#kontak">Kontak</a>
+    </nav>
 
-    <button id="hamburger" class="hamburger" aria-label="Toggle menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero reveal">
-    <div class="hero__content">
-      <img src="assets/profile.png" alt="Profile Image" class="hero__image">
-      <h2>Halo! Saya Reza Mehdikhanlou</h2>
-    </div>
-
-    <div class="hero__intro">
-      <h3>Frontend Developer di New York, AS</h3>
-      <p>Membuat antarmuka web yang intuitif dan berperforma tinggi untuk solusi digital.</p>
-      <div class="hero__actions">
-        <a href="#contact" class="btn">Kerja Sama</a>
-        <a href="#projects" class="btn btn--secondary">Lihat Portofolio</a>
+    <div class="hero__copy">
+      <h1>
+        <span class="line"><span>Saya Firdaus. Saya membuat</span></span>
+        <span class="line"><span>website dan aplikasi.</span></span>
+      </h1>
+      <p class="hero__sub">Lulusan Sistem Informasi dari Lubuklinggau. Saya mengerjakan company profile, toko online, sistem booking, dan aplikasi Android sampai bisa dipakai.</p>
+      <div class="hero__cta">
+        <a class="btn btn--ink" href="#kontak">Hubungi saya</a>
+        <a class="btn btn--line" href="#karya">Lihat karya</a>
       </div>
     </div>
 
-    <div class="hero__socials">
-      <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-line"></i></a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
-      <a href="https://dribbble.com" target="_blank" rel="noopener" aria-label="Dribbble"><i class="ri-dribbble-line"></i></a>
-      <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+    <section class="stage" aria-label="Tampilan karya">
+      <ul class="rail" id="rail">
+        <li><a href="https://toko-fashion-two.vercel.app" target="_blank" rel="noopener" data-name="Fashionista" data-kind="Toko online"><img src="assets/karya/fashionista.webp" width="960" height="600" alt="Halaman depan toko online Fashionista"></a></li>
+        <li class="is-phone"><a href="https://catat-gaji.vercel.app" target="_blank" rel="noopener" data-name="Catat Gaji" data-kind="Aplikasi web"><img src="assets/karya/catat-gaji.webp" width="440" height="825" alt="Layar utama aplikasi Catat Gaji"></a></li>
+        <li><a href="https://booking-lapangan-one.vercel.app" target="_blank" rel="noopener" data-name="Max Sport Centre" data-kind="Booking lapangan"><img src="assets/karya/max-sport-centre.webp" width="960" height="600" alt="Halaman depan website booking lapangan Max Sport Centre"></a></li>
+        <li><a href="https://game-ular-tangga-pi.vercel.app" target="_blank" rel="noopener" data-name="Ular Tangga Pembelajaran" data-kind="Game edukasi"><img src="assets/karya/ular-tangga.webp" width="960" height="600" alt="Papan permainan Ular Tangga Pembelajaran"></a></li>
+        <li><a href="https://company-profile-alpha-seven.vercel.app" target="_blank" rel="noopener" data-name="Klinik Sehat Keluarga" data-kind="Company profile"><img src="assets/karya/klinik-sehat-keluarga.webp" width="960" height="600" alt="Halaman depan website Klinik Sehat Keluarga"></a></li>
+        <li class="is-phone"><a href="https://digital-detox-pwa.vercel.app" target="_blank" rel="noopener" data-name="DigitalDetox" data-kind="Aplikasi web"><img src="assets/karya/digitaldetox.webp" width="413" height="774" alt="Layar timer aplikasi DigitalDetox"></a></li>
+        <li><a href="https://website-sekolah-teal.vercel.app" target="_blank" rel="noopener" data-name="SMA Nusantara Mandiri" data-kind="Website sekolah"><img src="assets/karya/sma-nusantara-mandiri.webp" width="960" height="600" alt="Halaman depan website SMA Nusantara Mandiri"></a></li>
+        <li><a href="https://landing-page-umkm-zeta.vercel.app" target="_blank" rel="noopener" data-name="Sambal Roa Nenek" data-kind="Landing page"><img src="assets/karya/sambal-roa-nenek.webp" width="960" height="600" alt="Landing page produk Sambal Roa Nenek"></a></li>
+      </ul>
+      <div class="caption" id="caption" hidden>
+        <p class="caption__hint">Geser, lalu ketuk untuk membuka</p>
+        <p class="caption__now"><span id="capText"><b>Fashionista</b> Toko online</span></p>
+        <button class="caption__pause" id="pause" type="button" aria-pressed="false">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/><path class="i-play" d="M4 2.2 13 8l-9 5.8z"/></svg>
+          <span>Jeda</span>
+        </button>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="work" id="karya">
+      <div class="work__head">
+        <h2>Semuanya sudah online. Silakan dicoba.</h2>
+        <p>Sebagian memakai nama dan data usaha contoh.</p>
+      </div>
+      <ul class="list">
+        <li><a href="https://toko-fashion-two.vercel.app" target="_blank" rel="noopener"><h3>Fashionista</h3><p>Toko online dengan kategori produk, wishlist, keranjang, dan akun pembeli.</p><span class="kind">Toko online</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://booking-lapangan-one.vercel.app" target="_blank" rel="noopener"><h3>Max Sport Centre</h3><p>Pilih lapangan, tanggal, dan jam main, lalu kirim pesanannya ke WhatsApp admin.</p><span class="kind">Booking lapangan</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://company-profile-alpha-seven.vercel.app" target="_blank" rel="noopener"><h3>Klinik Sehat Keluarga</h3><p>Layanan, profil dokter, jadwal praktik, artikel, dan janji temu lewat WhatsApp.</p><span class="kind">Company profile</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://website-sekolah-teal.vercel.app" target="_blank" rel="noopener"><h3>SMA Nusantara Mandiri</h3><p>Profil sekolah, akademik, pendaftaran siswa baru, berita, dan galeri.</p><span class="kind">Website sekolah</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://landing-page-umkm-zeta.vercel.app" target="_blank" rel="noopener"><h3>Sambal Roa Nenek</h3><p>Satu halaman jualan, dari cerita produk sampai tombol pesan WhatsApp.</p><span class="kind">Landing page</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://game-ular-tangga-pi.vercel.app" target="_blank" rel="noopener"><h3>Ular Tangga Pembelajaran</h3><p>Game dua pemain untuk belajar hak dan kewajiban di kelas 5 SD.</p><span class="kind">Game edukasi</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://catat-gaji.vercel.app" target="_blank" rel="noopener"><h3>Catat Gaji</h3><p>Catatan gaji harian dengan total mingguan dan laporan.</p><span class="kind">Aplikasi web</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li><a href="https://digital-detox-pwa.vercel.app" target="_blank" rel="noopener"><h3>DigitalDetox</h3><p>Timer untuk lepas dari HP, lengkap dengan target harian. Bisa dipasang di layar utama.</p><span class="kind">Aplikasi web</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="do" id="layanan">
+      <h2>Yang bisa saya kerjakan</h2>
+      <div class="do__grid">
+        <article>
+          <h3>Website usaha dan instansi</h3>
+          <p>Company profile, website sekolah, klinik, dan landing page. Orang bisa mengenal usahamu dan langsung menghubungi lewat WhatsApp.</p>
+        </article>
+        <article>
+          <h3>Toko online dan sistem booking</h3>
+          <p>Katalog, keranjang, jadwal, dan halaman admin, supaya pesanan tidak lagi tercecer di chat.</p>
+        </article>
+        <article>
+          <h3>Aplikasi Android</h3>
+          <p>Aplikasi untuk HP Android, misalnya absensi sekolah atau pencatatan harian.</p>
+        </article>
+      </div>
+      <p class="do__tools"><span>Alat kerja</span> PHP, Laravel, MySQL, Flutter, HTML, CSS, JavaScript, REST API, Git</p>
+    </section>
+
+    <section class="about" id="tentang">
+      <h2 class="fill" id="fill">Saya lulus S1 Sistem Informasi dari Universitas PGRI Silampari pada 2026, dengan IPK 3,94 dan predikat cumlaude. Skripsi saya mengembangkan website untuk program studi saya sendiri.</h2>
+      <dl class="facts">
+        <div><dt>Magang</dt><dd>GraPARI Telkomsel Lubuklinggau, April sampai Mei 2025. Mendata pelanggan, menghubungi pelanggan, dan merapikan laporan.</dd></div>
+        <div><dt>Proyek</dt><dd>Enam website untuk klien dan teman, termasuk e-commerce lengkap, serta aplikasi absensi sekolah.</dd></div>
+        <div><dt>Lokasi</dt><dd>Lubuklinggau, Sumatera Selatan. Bisa bekerja jarak jauh dan bersedia ditempatkan di kota lain.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="contact" id="kontak">
+    <h2>Ada yang mau dibuat, atau ada posisi yang cocok?</h2>
+    <p>Ceritakan singkat kebutuhannya lewat email.</p>
+    <div class="contact__mail">
+      <a href="mailto:firdaus080620@gmail.com?subject=Halo%20Firdaus">firdaus080620@gmail.com</a>
+      <button class="btn btn--line btn--small" id="copy" type="button">Salin email</button>
     </div>
-  </section>
-
-  <!-- Skills -->
-  <section class="skills reveal" id="skills">
-    <div class="skills__desc">
-      <h3>Berpengalaman di Berbagai Proyek dan Teknologi</h3>
-      <p>Membawa kreativitas dan kemampuan teknis dalam membangun aplikasi web responsif dan meningkatkan pengalaman pengguna.</p>
-      <div class="skills__actions">
-        <a href="#contact" class="btn">Kerja Sama</a>
-        <a href="mailto:hello@reza.dev" class="btn btn--secondary">Kirim Email</a>
-      </div>
-    </div>
-
-    <div class="skills__stats">
-      <i class="ri-codepen-line"></i>
-      <div class="skill__info">
-        <h5>40+</h5>
-        <p>Proyek JavaScript</p>
-      </div>
-      <i class="ri-reactjs-line"></i>
-      <div class="skill__info">
-        <h5>12+</h5>
-        <p>Proyek Remote</p>
-      </div>
-      <div class="skill__info">
-        <h5>50+</h5>
-        <p>Proyek Codepen</p>
-      </div>
-      <i class="ri-rocket-line"></i>
-      <div class="skill__info">
-        <h5>20+</h5>
-        <p>Proyek React</p>
-      </div>
-      <i class="ri-remote-control-line"></i>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="showcase reveal" id="projects">
-    <div class="showcase__header">
-      <h3>Saya Dapat Membantu Anda Dengan:</h3>
-      <a href="#contact" class="btn">Lihat Karya Saya</a>
-    </div>
-
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">Semua</button>
-      <button class="filter-btn" data-filter="portfolio">Portofolio</button>
-      <button class="filter-btn" data-filter="web">Web</button>
-    </div>
-
-    <div class="showcase_categories">
-      <section class="category">
-        <div class="category__header">
-          <div class="category__title">
-            <i class="ri-macbook-line"></i>
-            <h4>Website Portofolio</h4>
-          </div>
-          <div class="category__desc">
-            <p>Mendesain dan mengembangkan website portofolio responsif yang menonjolkan keahlian dan proyek Anda, memastikan kehadiran online yang profesional.</p>
-            <a href="#"><i class="ri-share-circle-line"></i></a>
-          </div>
-        </div>
-
-        <div class="category__projects">
-          <div class="project-card" data-category="portfolio">
-            <img src="assets/item-1.png" alt="Portfolio 1" class="project-card__image">
-            <div class="project-card__info">
-              <h5>Portofolio-1</h5>
-              <p>Agustus 2023</p>
-            </div>
-            <p class="project-card__desc">Situs portofolio modern dan responsif yang dibangun dengan HTML, CSS, serta fokus pada tipografi bersih dan interaksi halus.</p>
-            <button class="btn">Lihat Demo</button>
-          </div>
-          <div class="project-card" data-category="portfolio">
-            <img src="assets/item-2.png" alt="Portfolio 2" class="project-card__image">
-            <div class="project-card__info">
-              <h5>Portofolio-2</h5>
-              <p>Agustus 2023</p>
-            </div>
-            <p class="project-card__desc">Desain minimalis dengan tema gelap, dilengkapi animasi scroll halus dan tata letak grid proyek interaktif.</p>
-            <button class="btn">Lihat Demo</button>
-          </div>
-          <div class="project-card" data-category="portfolio">
-            <img src="assets/item-3.jpg" alt="Portfolio 3" class="project-card__image">
-            <div class="project-card__info">
-              <h5>Portofolio-3</h5>
-              <p>Agustus 2023</p>
-            </div>
-            <p class="project-card__desc">Skema warna berani dengan tata letak asimetris, ilustrasi kustom, dan pendekatan personal branding yang unik.</p>
-            <button class="btn">Lihat Demo</button>
-          </div>
-          <div class="project-card" data-category="portfolio">
-            <img src="assets/item-4.png" alt="Portfolio 4" class="project-card__image">
-            <div class="project-card__info">
-              <h5>Portofolio-4</h5>
-              <p>Agustus 2023</p>
-            </div>
-            <p class="project-card__desc">Aplikasi satu halaman dengan grid masonry, dilengkapi filter real-time dan sistem desain yang sepenuhnya aksesibel.</p>
-            <button class="btn">Lihat Demo</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="category">
-        <div class="category__header">
-          <div class="category__title">
-            <i class="ri-group-2-line"></i>
-            <h4>Website Development</h4>
-          </div>
-          <div class="category__desc">
-            <p>Pengembangan website responsif dari awal hingga akhir yang tampil sempurna di semua perangkat, dengan fokus pada performa dan estetika.</p>
-            <a href="#"><i class="ri-share-circle-line"></i></a>
-          </div>
-        </div>
-
-        <div class="category__projects">
-          <div class="project-card" data-category="web">
-            <img src="assets/item-5.png" alt="NFT Landing" class="project-card__image">
-            <div class="project-card__info">
-              <h5>NFT Landing</h5>
-              <p>Agustus 2023</p>
-            </div>
-            <p class="project-card__desc">Landing page untuk marketplace NFT dengan elemen 3D, skema warna gradien, dan performa loading yang dioptimalkan.</p>
-            <button class="btn">Lihat Demo</button>
-          </div>
-          <div class="project-card" data-category="web">
-            <img src="assets/item-6.png" alt="Music Platform" class="project-card__image">
-            <div class="project-card__info">
-              <h5>Music Platform</h5>
-              <p>Agustus 2023</p>
-            </div>
-            <p class="project-card__desc">UI streaming musik interaktif dengan kontrol audio kustom, manajemen playlist, dan grid album art yang responsif.</p>
-            <button class="btn">Lihat Demo</button>
-          </div>
-          <div class="project-card" data-category="web">
-            <img src="assets/item-7.png" alt="Crypto Market" class="project-card__image">
-            <div class="project-card__info">
-              <h5>Crypto Market</h5>
-              <p>Agustus 2023</p>
-            </div>
-            <p class="project-card__desc">Dashboard cryptocurrency real-time dengan grafik interaktif, notifikasi harga, dan tabel data yang responsif.</p>
-            <button class="btn">Lihat Demo</button>
-          </div>
-          <div class="project-card" data-category="web">
-            <img src="assets/item-8.png" alt="Jobs Platform" class="project-card__image">
-            <div class="project-card__info">
-              <h5>Jobs Platform</h5>
-              <p>Agustus 2023</p>
-            </div>
-            <p class="project-card__desc">Papan lowongan kerja dengan filtering canggih, fitur pencarian, dan antarmuka pelacakan lamaran yang bersih.</p>
-            <button class="btn">Lihat Demo</button>
-          </div>
-        </div>
-      </section>
-    </div>
-  </section>
-
-  <!-- About / Career -->
-  <section class="career reveal" id="about">
-    <div class="career__jobs">
-      <h3>Pengalaman Kerja</h3>
-      <div class="job">
-        <i class="ri-pen-nib-line"></i>
-        <div class="job__info">
-          <h5>Frontend Developer di <span>TechCorp</span></h5>
-          <p>Februari 2020 - Sekarang</p>
-        </div>
-      </div>
-      <div class="job">
-        <i class="ri-reactjs-fill"></i>
-        <div class="job__info">
-          <h5>React Developer di <span>WebSolutions</span></h5>
-          <p>Februari 2018 – Februari 2020</p>
-        </div>
-      </div>
-      <div class="job">
-        <i class="ri-paint-brush-line"></i>
-        <div class="job__info">
-          <h5>UI/UX Developer di <span>StartupX</span></h5>
-          <p>Maret 2016 – Januari 2018</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="career__awards">
-      <h3>Penghargaan</h3>
-      <div class="award">
-        <div>
-          <i class="ri-medal-fill"></i>
-          <div class="award__info">
-            <h5>Frontend Dev of the Year di <span>Dev Awards</span></h5>
-            <p>November 2023</p>
-          </div>
-        </div>
-        <a href="#"><i class="ri-external-link-line"></i></a>
-      </div>
-      <div class="award">
-        <div>
-          <i class="ri-javascript-line"></i>
-          <div class="award__info">
-            <h5>Code Mastery Award di <span>CodeFest</span></h5>
-            <p>Januari 2023</p>
-          </div>
-        </div>
-        <a href="#"><i class="ri-external-link-line"></i></a>
-      </div>
-      <div class="award">
-        <div>
-          <i class="ri-award-fill"></i>
-          <div class="award__info">
-            <h5>Top Designer di <span>Design Awards</span></h5>
-            <p>Agustus 2022</p>
-          </div>
-        </div>
-        <a href="#"><i class="ri-external-link-line"></i></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="contact reveal" id="contact">
-    <h5>Punya Proyek?</h5>
-    <h2>Mari Bekerja Sama!</h2>
-    <button id="contactBtn" class="btn">Kirim Pesan</button>
-    <p>Email: <span>hello@reza.dev</span></p>
-    <p>Phone: <span>+1 (555) 123-4567</span></p>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer reveal">
-    <div class="footer__brand">
-      <a href="#home">Reza.</a>
-      <p>&copy; 2024 Reza Mehdikhanlou. Hak cipta dilindungi.</p>
-    </div>
-    <div class="footer__links">
-      <a href="#home">Beranda</a>
-      <a href="#projects">Proyek</a>
-      <a href="#skills">Keahlian</a>
-      <a href="#about">Tentang</a>
-      <a href="#contact">Kontak</a>
+    <div class="contact__foot">
+      <p>© 2026 Firdaus</p>
+      <p class="contact__links">
+        <a href="https://github.com/MrFirdaus11" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/firdaus-fadillah-2b46942a5" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#atas">Kembali ke atas</a>
+      </p>
     </div>
   </footer>
 
