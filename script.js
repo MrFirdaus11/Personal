@@ -35,46 +35,17 @@ document.querySelectorAll('.navbar__link').forEach(link => {
   });
 });
 
-// ===== Real-Time Clock & Location =====
+// ===== Jam di Lubuklinggau (WIB) =====
 function updateClock() {
-  const now = new Date();
-  const timeStr = now.toLocaleTimeString('en-US', {
-    hour: 'numeric',
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString('id-ID', {
+    hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
-    hour12: true
-  });
-  document.getElementById('clock').textContent = timeStr;
+    timeZone: 'Asia/Jakarta'
+  }) + ' WIB';
 }
 updateClock();
 setInterval(updateClock, 1000);
-
-function setLocation() {
-  const fallback = () => {
-    document.getElementById('location').textContent = 'New York, AS';
-  };
-  if (!navigator.geolocation) return fallback();
-  navigator.geolocation.getCurrentPosition(
-    async (pos) => {
-      try {
-        const res = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json`
-        );
-        const data = await res.json();
-        const addr = data.address;
-        const city = addr.city || addr.town || addr.village || addr.county;
-        const country = addr.country;
-        document.getElementById('location').textContent =
-          city && country ? `${city}, ${country}` : fallback();
-      } catch {
-        fallback();
-      }
-    },
-    fallback,
-    { timeout: 5000 }
-  );
-}
-setLocation();
 
 // ===== Scroll Reveal (Intersection Observer) =====
 const revealObserver = new IntersectionObserver(
@@ -115,20 +86,6 @@ filterBtns.forEach(btn => {
     });
   });
 });
-
-// ===== Contact Form =====
-const contactBtn = document.getElementById('contactBtn');
-const toast = document.getElementById('toast');
-
-contactBtn.addEventListener('click', () => {
-  showToast('Pesan terkirim! Saya akan segera menghubungi Anda.');
-});
-
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 3000);
-}
 
 // ===== Navbar scroll effect =====
 const navbar = document.querySelector('.navbar');
