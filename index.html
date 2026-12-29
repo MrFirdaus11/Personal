@@ -10,15 +10,24 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Firdaus | Web &amp; Mobile Developer">
   <meta property="og:description" content="Membuat company profile, toko online, sistem booking, dan aplikasi Android.">
-  <meta property="og:image" content="https://portfolio-personal-psi-peach.vercel.app/assets/profile.png">
+  <meta property="og:image" content="https://portfolio-personal-psi-peach.vercel.app/assets/profile.jpg">
   <meta property="og:type" content="website">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Firdaus | Web &amp; Mobile Developer">
   <meta name="twitter:description" content="Membuat company profile, toko online, sistem booking, dan aplikasi Android.">
-  <meta name="twitter:image" content="https://portfolio-personal-psi-peach.vercel.app/assets/profile.png">
+  <meta name="twitter:image" content="https://portfolio-personal-psi-peach.vercel.app/assets/profile.jpg">
 
+  <script>
+    // Menandai bahwa JavaScript aktif dan memasang tema sebelum halaman digambar.
+    // Kalau script.js gagal dimuat, semua isi tetap ditampilkan.
+    (function (h) {
+      h.classList.add('js');
+      try { var t = localStorage.getItem('theme'); if (t) h.setAttribute('data-theme', t); } catch (e) {}
+      setTimeout(function () { if (!window.animasiSiap) h.classList.remove('js'); }, 4000);
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
   <link rel="stylesheet" href="style.css">
   <title>Firdaus | Web &amp; Mobile Developer</title>
@@ -56,9 +65,9 @@
   </nav>
 
   <!-- Hero -->
-  <section class="hero reveal">
+  <section class="hero">
     <div class="hero__content">
-      <img src="assets/profile.png" alt="Foto Firdaus" class="hero__image">
+      <div class="hero__image"><img src="assets/profile.webp" width="900" height="900" alt="Foto Firdaus" fetchpriority="high"></div>
       <h2>Halo! Saya Firdaus</h2>
     </div>
 
@@ -79,7 +88,7 @@
   </section>
 
   <!-- Skills -->
-  <section class="skills reveal" id="skills">
+  <section class="skills" id="skills">
     <div class="skills__desc">
       <h3>Berpengalaman di Berbagai Proyek dan Teknologi</h3>
       <p>Saya bekerja dengan PHP, Laravel, MySQL, dan Flutter, juga HTML, CSS, JavaScript, REST API, dan Git.</p>
@@ -114,7 +123,7 @@
   </section>
 
   <!-- Projects -->
-  <section class="showcase reveal" id="projects">
+  <section class="showcase" id="projects">
     <div class="showcase__header">
       <h3>Saya Dapat Membantu Anda Dengan:</h3>
       <a href="#contact" class="btn">Hubungi Saya</a>
@@ -141,7 +150,7 @@
 
         <div class="category__projects">
           <div class="project-card" data-category="portfolio">
-            <img src="assets/item-1.png" alt="Tampilan Fashionista" class="project-card__image">
+            <div class="project-card__image"><img src="assets/proyek-fashionista.webp" width="632" height="752" alt="Tampilan Fashionista" loading="lazy" decoding="async"></div>
             <div class="project-card__info">
               <h5>Fashionista</h5>
               <p>Juni 2026</p>
@@ -150,7 +159,7 @@
             <a href="https://toko-fashion-two.vercel.app" target="_blank" rel="noopener" class="btn">Lihat Demo</a>
           </div>
           <div class="project-card" data-category="portfolio">
-            <img src="assets/item-2.png" alt="Tampilan Klinik Sehat Keluarga" class="project-card__image">
+            <div class="project-card__image"><img src="assets/proyek-klinik-sehat-keluarga.webp" width="625" height="905" alt="Tampilan Klinik Sehat Keluarga" loading="lazy" decoding="async"></div>
             <div class="project-card__info">
               <h5>Klinik Sehat Keluarga</h5>
               <p>Juni 2026</p>
@@ -159,7 +168,7 @@
             <a href="https://company-profile-alpha-seven.vercel.app" target="_blank" rel="noopener" class="btn">Lihat Demo</a>
           </div>
           <div class="project-card" data-category="portfolio">
-            <img src="assets/item-3.jpg" alt="Tampilan SMA Nusantara Mandiri" class="project-card__image">
+            <div class="project-card__image"><img src="assets/proyek-sma-nusantara-mandiri.webp" width="632" height="777" alt="Tampilan SMA Nusantara Mandiri" loading="lazy" decoding="async"></div>
             <div class="project-card__info">
               <h5>SMA Nusantara Mandiri</h5>
               <p>Juni 2026</p>
@@ -168,7 +177,7 @@
             <a href="https://website-sekolah-teal.vercel.app" target="_blank" rel="noopener" class="btn">Lihat Demo</a>
           </div>
           <div class="project-card" data-category="portfolio">
-            <img src="assets/item-4.png" alt="Tampilan Sambal Roa Nenek" class="project-card__image">
+            <div class="project-card__image"><img src="assets/proyek-sambal-roa-nenek.webp" width="632" height="992" alt="Tampilan Sambal Roa Nenek" loading="lazy" decoding="async"></div>
             <div class="project-card__info">
               <h5>Sambal Roa Nenek</h5>
               <p>Juni 2026</p>
@@ -193,7 +202,7 @@
 
         <div class="category__projects">
           <div class="project-card" data-category="web">
-            <img src="assets/item-5.png" alt="Tampilan Max Sport Centre" class="project-card__image">
+            <div class="project-card__image"><img src="assets/proyek-max-sport-centre.webp" width="625" height="992" alt="Tampilan Max Sport Centre" loading="lazy" decoding="async"></div>
             <div class="project-card__info">
               <h5>Max Sport Centre</h5>
               <p>Juni 2026</p>
@@ -202,7 +211,7 @@
             <a href="https://booking-lapangan-one.vercel.app" target="_blank" rel="noopener" class="btn">Lihat Demo</a>
           </div>
           <div class="project-card" data-category="web">
-            <img src="assets/item-6.png" alt="Tampilan Ular Tangga" class="project-card__image">
+            <div class="project-card__image"><img src="assets/proyek-ular-tangga.webp" width="640" height="940" alt="Tampilan Ular Tangga" loading="lazy" decoding="async"></div>
             <div class="project-card__info">
               <h5>Ular Tangga</h5>
               <p>Agustus 2026</p>
@@ -211,7 +220,7 @@
             <a href="https://game-ular-tangga-pi.vercel.app" target="_blank" rel="noopener" class="btn">Lihat Demo</a>
           </div>
           <div class="project-card" data-category="web">
-            <img src="assets/item-7.png" alt="Tampilan Catat Gaji" class="project-card__image">
+            <div class="project-card__image"><img src="assets/proyek-catat-gaji.webp" width="478" height="860" alt="Tampilan Catat Gaji" loading="lazy" decoding="async"></div>
             <div class="project-card__info">
               <h5>Catat Gaji</h5>
               <p>Juli 2026</p>
@@ -220,7 +229,7 @@
             <a href="https://catat-gaji.vercel.app" target="_blank" rel="noopener" class="btn">Lihat Demo</a>
           </div>
           <div class="project-card" data-category="web">
-            <img src="assets/item-8.png" alt="Tampilan DigitalDetox" class="project-card__image">
+            <div class="project-card__image"><img src="assets/proyek-digitaldetox.webp" width="460" height="766" alt="Tampilan DigitalDetox" loading="lazy" decoding="async"></div>
             <div class="project-card__info">
               <h5>DigitalDetox</h5>
               <p>Juni 2026</p>
@@ -234,7 +243,7 @@
   </section>
 
   <!-- About / Career -->
-  <section class="career reveal" id="about">
+  <section class="career" id="about">
     <div class="career__jobs">
       <h3>Pengalaman</h3>
       <div class="job">
@@ -293,7 +302,7 @@
   </section>
 
   <!-- Contact -->
-  <section class="contact reveal" id="contact">
+  <section class="contact" id="contact">
     <h5>Punya Proyek?</h5>
     <h2>Mari Bekerja Sama!</h2>
     <a href="mailto:firdaus080620@gmail.com?subject=Halo%20Firdaus" class="btn">Kirim Pesan</a>
@@ -301,7 +310,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="footer reveal">
+  <footer class="footer">
     <div class="footer__brand">
       <a href="#home">Firdaus.</a>
       <p>&copy; 2026 Firdaus. Hak cipta dilindungi.</p>
