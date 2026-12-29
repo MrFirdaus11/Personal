@@ -202,7 +202,13 @@ function hitungTujuan() {
   foto.style.setProperty('--foto', batas(scrollY / vh, 0, 1).toFixed(3));
   layar.forEach(l => {
     if (l.sentuh !== null) { l.tuju = l.sentuh; return; }
-    if (kursor) { l.tuju = l.kartu.classList.contains('tampil') ? 0 : 1; return; }
+    if (kursor) {
+      // data-awal: bagian gambar yang tampil saat diam, supaya judul situsnya terlihat.
+      const jarak = l.img.offsetHeight - l.bingkai.clientHeight;
+      const diam = jarak > 0 ? batas((l.img.dataset.awal || 0) * l.img.offsetHeight / jarak) : 0;
+      l.tuju = l.kartu.classList.contains('tampil') ? diam : 1;
+      return;
+    }
     const r = l.bingkai.getBoundingClientRect();
     if (r.bottom < -200 || r.top > vh + 200) return;
     l.tuju = batas(1 - (r.top + r.height / 2 - vh * 0.16) / (vh * 0.4));
