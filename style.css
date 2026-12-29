@@ -1,18 +1,18 @@
-/* Warna diambil dari foto wisuda: biru toga, emas selempang cumlaude, marun selempang nama. */
+/* Hijau sebagai warna utama, dipadu emas dari selempang cumlaude dan bata sebagai aksen kedua. */
 :root {
-  --bidang: #1f43e0;      /* biru toga */
-  --tua: #0a1138;         /* biru malam */
+  --bidang: #0b6b4a;      /* hijau */
+  --tua: #04261b;         /* hijau malam */
   --aksen: #ffc23d;       /* emas */
-  --ketiga: #8e1b3a;      /* marun */
+  --ketiga: #c4431a;      /* bata */
   --krem: #fff8e7;
-  --tinta: #0d1433;
+  --tinta: #07261b;
 
-  --bg: #f3f5fe;
-  --bg-alt: #e2e8fc;
+  --bg: #f1f8f3;
+  --bg-alt: #dcefe3;
   --kartu: #ffffff;
   --teks: var(--tinta);
-  --teks-2: #4b5478;
-  --garis: #d0d8f5;
+  --teks-2: #47665a;
+  --garis: #cbe3d3;
   --utama: var(--bidang);
   --di-utama: var(--krem);
 
@@ -22,12 +22,12 @@
 }
 
 [data-theme="dark"] {
-  --bg: #070c26;
-  --bg-alt: #121b4a;
-  --kartu: #131c4b;
-  --teks: #f4f6ff;
-  --teks-2: #b3bce0;
-  --garis: #27326d;
+  --bg: #03170f;
+  --bg-alt: #0f3d2c;
+  --kartu: #0d3727;
+  --teks: #f2faf5;
+  --teks-2: #a9cdbc;
+  --garis: #1f5a43;
   --utama: var(--aksen);
   --di-utama: var(--tinta);
 }
@@ -453,7 +453,7 @@ section[id] { scroll-margin-top: 68px; }
     border-radius: 0 0 24px 24px;
     background: var(--bg);
     color: var(--teks);
-    box-shadow: 0 24px 40px rgba(10, 17, 56, 0.25);
+    box-shadow: 0 24px 40px rgba(4, 38, 27, 0.25);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
