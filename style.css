@@ -366,6 +366,12 @@ section[id] { scroll-margin-top: 68px; }
 .project-card__info p { font-size: 14px; font-weight: 500; color: var(--teks-2); }
 .project-card__desc { flex: 1; margin: 10px 8px 20px; font-size: 15.5px; color: var(--teks-2); text-wrap: pretty; }
 .project-card .btn { align-self: flex-start; min-height: 44px; margin-left: 8px; padding: 0 20px; font-size: 15px; }
+/* Proyek utama: satu baris penuh, gambar di kiri */
+.project-card--utama { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 12px clamp(16px, 2.4vw, 40px); padding: 12px; }
+.project-card--utama .project-card__image { height: auto; aspect-ratio: 16 / 9.6; }
+.project-card__isi { display: flex; flex-direction: column; justify-content: center; padding: 12px 20px 16px 0; }
+.project-card--utama h5 { font-size: clamp(30px, 3.4vw, 52px); }
+.project-card--utama .project-card__desc { flex: none; margin: 16px 8px 26px; font-size: 18px; }
 
 /* ==================== Pengalaman dan pendidikan ==================== */
 .career { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(56px, 7vw, 112px); padding: clamp(88px, 10vw, 160px) var(--tepi); }
@@ -431,6 +437,7 @@ section[id] { scroll-margin-top: 68px; }
   .navbar__location { display: none; }
   .category__projects { grid-template-columns: 1fr 1fr; }
   .project-card__image { height: 300px; }
+  .project-card--utama .project-card__image { height: 380px; aspect-ratio: auto; }
 }
 @media (max-width: 992px) {
   .skills,
@@ -498,6 +505,10 @@ section[id] { scroll-margin-top: 68px; }
 @media (max-width: 600px) {
   .category__projects { grid-template-columns: 1fr; }
   .project-card__image { height: 320px; }
+  .project-card--utama { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 18px; }
+  .project-card--utama .project-card__image { height: 400px; }
+  .project-card__isi { padding: 0; }
+  .project-card--utama .project-card__desc { margin: 12px 8px 20px; font-size: 16px; }
 }
 
 /* ==================== Animasi ==================== */
