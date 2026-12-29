@@ -10,14 +10,14 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Firdaus | Web &amp; Mobile Developer">
   <meta property="og:description" content="Membuat company profile, toko online, sistem booking, dan aplikasi Android.">
-  <meta property="og:image" content="https://portfolio-personal-psi-peach.vercel.app/assets/profile.jpg">
+  <meta property="og:image" content="https://portfolio-personal-psi-peach.vercel.app/assets/og.jpg">
   <meta property="og:type" content="website">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Firdaus | Web &amp; Mobile Developer">
   <meta name="twitter:description" content="Membuat company profile, toko online, sistem booking, dan aplikasi Android.">
-  <meta name="twitter:image" content="https://portfolio-personal-psi-peach.vercel.app/assets/profile.jpg">
+  <meta name="twitter:image" content="https://portfolio-personal-psi-peach.vercel.app/assets/og.jpg">
 
   <script>
     // Menandai bahwa JavaScript aktif dan memasang tema sebelum halaman digambar.
@@ -28,6 +28,9 @@
       setTimeout(function () { if (!window.animasiSiap) h.classList.remove('js'); }, 4000);
     })(document.documentElement);
   </script>
+  <meta name="theme-color" content="#1F43E0">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css">
   <link rel="stylesheet" href="style.css">
   <title>Firdaus | Web &amp; Mobile Developer</title>
@@ -66,24 +69,24 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero__content">
-      <div class="hero__image"><img src="assets/profile.webp" width="900" height="900" alt="Foto Firdaus" fetchpriority="high"></div>
-      <h2>Halo! Saya Firdaus</h2>
-    </div>
+    <span class="rotan hero__rotan" aria-hidden="true"></span>
+    <h1 class="hero__judul"><span class="hero__halo"><span>Halo! Saya</span></span> <span class="hero__nama">Firdaus</span></h1>
+    <div class="hero__foto"><img src="assets/firdaus.webp" width="1155" height="1076" alt="Firdaus mengenakan jas hitam" fetchpriority="high"></div>
 
     <div class="hero__intro">
-      <h3>Web &amp; Mobile Developer di Lubuklinggau</h3>
-      <p>Membuat company profile, toko online, sistem booking, dan aplikasi Android.</p>
-      <div class="hero__actions">
-        <a href="#contact" class="btn">Kerja Sama</a>
-        <a href="#projects" class="btn btn--secondary">Lihat Portofolio</a>
+      <h2 class="hero__peran">Web &amp; Mobile Developer di Lubuklinggau</h2>
+      <div class="hero__ajakan">
+        <p>Membuat company profile, toko online, sistem booking, dan aplikasi Android.</p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--aksen">Kerja Sama</a>
+          <a href="#projects" class="btn btn--garis">Lihat Portofolio</a>
+        </div>
+        <div class="hero__socials">
+          <a href="https://github.com/MrFirdaus11" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-line"></i></a>
+          <a href="https://linkedin.com/in/firdaus-fadillah-2b46942a5" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
+          <a href="mailto:firdaus080620@gmail.com" aria-label="Email"><i class="ri-mail-line"></i></a>
+        </div>
       </div>
-    </div>
-
-    <div class="hero__socials">
-      <a href="https://github.com/MrFirdaus11" target="_blank" rel="noopener" aria-label="GitHub"><i class="ri-github-line"></i></a>
-      <a href="https://linkedin.com/in/firdaus-fadillah-2b46942a5" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-box-line"></i></a>
-      <a href="mailto:firdaus080620@gmail.com" aria-label="Email"><i class="ri-mail-line"></i></a>
     </div>
   </section>
 
@@ -124,6 +127,7 @@
 
   <!-- Projects -->
   <section class="showcase" id="projects">
+    <span class="rotan showcase__rotan" aria-hidden="true"></span>
     <div class="showcase__header">
       <h3>Saya Dapat Membantu Anda Dengan:</h3>
       <a href="#contact" class="btn">Hubungi Saya</a>
@@ -303,6 +307,7 @@
 
   <!-- Contact -->
   <section class="contact" id="contact">
+    <span class="rotan contact__rotan" aria-hidden="true"></span>
     <h5>Punya Proyek?</h5>
     <h2>Mari Bekerja Sama!</h2>
     <a href="mailto:firdaus080620@gmail.com?subject=Halo%20Firdaus" class="btn">Kirim Pesan</a>

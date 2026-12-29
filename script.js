@@ -100,11 +100,11 @@ function tandai(selector, jenis = '') {
   });
 }
 
-$$('.hero h2, .hero__intro h3, .skills__desc h3, .showcase__header h3, .category__title h4, .career h3, .contact h2')
+$$('.hero__halo > span, .hero__peran, .skills__desc h3, .showcase__header h3, .category__title h4, .career h3, .contact h2')
   .forEach(pecahKata);
 
 tandai('.navbar__logo, .navbar__link, .navbar__actions, .hamburger', 'turun');
-tandai('.hero__intro p, .hero__actions .btn');
+tandai('.hero__ajakan p, .hero__actions .btn');
 tandai('.hero__socials a, .skills__stats i, .category__title i, .filter-btn, .contact .btn', 'muncul');
 tandai('.skills__desc p, .skills__actions .btn, .showcase__header .btn, .category__desc, .contact h5, .contact p, .job, .award');
 tandai('.skill__info', 'balik');
@@ -144,43 +144,33 @@ const pengamat = new IntersectionObserver(entries => {
 const pembuka = el => el.closest('.hero, .navbar');
 $$('.teks, .masuk').filter(el => !pembuka(el)).forEach(el => pengamat.observe(el));
 
-// ===== Pembuka: foto membesar di tengah layar, lalu terbang ke tempatnya =====
-const foto = $('.hero__image');
-
-function tampilkanPembuka(tunda) {
-  const jeda = (el, ms) => el && el.style.setProperty('--tunda', `${ms}ms`);
-  jeda($('.hero h2'), tunda);
-  jeda($('.hero__intro h3'), tunda + 160);
-  jeda($('.hero__intro p'), tunda + 420);
-  $$('.hero__actions .btn').forEach(el => jeda(el, tunda + 520));
-  $$('.hero__socials a').forEach(el => jeda(el, tunda + 640));
-  $$('.navbar .masuk').forEach((el, i) => { el.style.setProperty('--i', 0); jeda(el, tunda + 120 + i * 45); });
-  $$('.hero .teks, .hero .masuk, .navbar .masuk').forEach(el => el.classList.add('tampil'));
-  setTimeout(() => penanda.classList.add('ada'), tunda + 260);
-}
+// ===== Pembuka: huruf nama naik, foto berdiri di depannya, anyaman rotan mekar =====
+const hero = $('.hero');
+const nama = $('.hero__nama');
+nama.setAttribute('aria-label', nama.textContent);
+nama.replaceChildren(...[...nama.textContent].map((h, i) => {
+  const el = document.createElement('span');
+  el.className = 'huruf';
+  el.textContent = h;
+  el.setAttribute('aria-hidden', 'true');
+  el.style.setProperty('--i', i);
+  return el;
+}));
 
 async function bukaHalaman() {
-  const gambar = $('img', foto);
   // Tunggu fotonya siap, tetapi jangan menahan halaman kalau internet lambat.
-  await Promise.race([gambar.decode().catch(() => {}), new Promise(r => setTimeout(r, 1200))]);
-
-  if (tenang || scrollY > 80) {
-    foto.classList.add('tampil');
-    return tampilkanPembuka(0);
-  }
-  const r = foto.getBoundingClientRect();
-  const besar = innerWidth > 768 ? 1.22 : 1;
-  const dx = innerWidth / 2 - (r.left + r.width / 2);
-  const dy = Math.min(innerHeight / 2, innerHeight - r.height / 2) - (r.top + r.height / 2);
-  const tengah = `translate(${dx}px, ${dy}px)`;
-  foto.classList.add('tampil');
-  foto.animate([
-    { transform: `${tengah} scale(${besar * 0.72})`, clipPath: 'inset(46% 46% 46% 46% round 10px)', easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
-    { transform: `${tengah} scale(${besar})`, clipPath: 'inset(0% 0% 0% 0% round 10px)', offset: 0.5, easing: 'cubic-bezier(0.76, 0, 0.18, 1)' },
-    { transform: 'none', clipPath: 'inset(0% 0% 0% 0% round 10px)' }
-  ], { duration: 1750 });
-  gambar.animate([{ scale: '1.35' }, { scale: '1' }], { duration: 1750, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-  tampilkanPembuka(1150);
+  await Promise.race([$('.hero__foto img').decode().catch(() => {}), new Promise(r => setTimeout(r, 1200))]);
+  const t = tenang || scrollY > 80 ? 0 : 700;
+  const jeda = (el, ms) => el.style.setProperty('--tunda', `${ms}ms`);
+  jeda($('.hero__halo > span'), t && 250);
+  jeda($('.hero__peran'), t + 150);
+  jeda($('.hero__ajakan p'), t + 350);
+  $$('.hero__actions .btn').forEach(el => jeda(el, t + 450));
+  $$('.hero__socials a').forEach(el => jeda(el, t + 600));
+  $$('.navbar .masuk').forEach((el, i) => { el.style.setProperty('--i', 0); jeda(el, t && 350 + i * 45); });
+  hero.classList.add('tampil');
+  $$('.hero .teks, .hero .masuk, .navbar .masuk').forEach(el => el.classList.add('tampil'));
+  setTimeout(() => penanda.classList.add('ada'), t && 600);
 }
 bukaHalaman();
 
@@ -191,6 +181,7 @@ const layar = $$('.project-card').map(kartu => {
   const bingkai = $('.project-card__image', kartu);
   return { kartu, bingkai, img: $('img', bingkai), kini: kursor && !tenang ? 1 : 0, tuju: 0, sentuh: null };
 });
+const anyaman = $$('.rotan');
 let berjalan = false;
 
 function hitungTujuan() {
@@ -199,7 +190,9 @@ function hitungTujuan() {
   navbar.style.setProperty('--gulir', maks > 0 ? batas(scrollY / maks) : 0);
   navbar.classList.toggle('navbar--scrolled', scrollY > 20);
   if (tenang) return;
-  foto.style.setProperty('--foto', batas(scrollY / vh, 0, 1).toFixed(3));
+  // Nama turun pelan di belakang foto, dan semua anyaman berputar mengikuti gulir.
+  if (scrollY < vh * 1.2) nama.style.setProperty('--ny', `${(scrollY * 0.22).toFixed(1)}px`);
+  anyaman.forEach(el => el.style.setProperty('--putar', `${(scrollY * 0.045).toFixed(2)}deg`));
   layar.forEach(l => {
     if (l.sentuh !== null) { l.tuju = l.sentuh; return; }
     if (kursor) {
@@ -246,7 +239,11 @@ if (kursor && !tenang) {
       el.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * kuat}deg`);
     });
   };
-  miring(foto, 12);
+  hero.addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - 0.5;
+    nama.style.setProperty('--nx', `${(x * -22).toFixed(1)}px`);
+    hero.style.setProperty('--fx', `${(x * 18).toFixed(1)}px`);
+  });
   layar.forEach(l => {
     miring(l.kartu, 7);
     l.bingkai.addEventListener('pointermove', e => {
